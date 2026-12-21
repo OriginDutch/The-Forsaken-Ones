@@ -166,7 +166,7 @@ body.pad #hide.ov #padhint{display:block;font-size:13px}
 </div>
 <div id="paused" class="panel" hidden>
   <h2>Paused</h2>
-  <div class="row"><button id="resume">Keep going</button><button id="snd" class="q">Sound: on</button><button class="q" data-turn></button></div>
+  <div class="row"><button id="resume">Keep going</button><button id="snd" class="q">Sound: on</button><button id="tgt" class="q">Targeting: Smart</button><button class="q" data-turn></button></div>
 </div>
 <div id="over" class="panel" hidden>
   <h2 id="head"></h2>
@@ -1037,13 +1037,13 @@ function hitMob(m,n,a,push,sp,depth,direct){ if(m.life<=0)return false;if(sp){if
     if(sp.chill){m.slow=m.rare?sp.chill*.5:sp.chill;m.chillT=2;if(!m.rare&&rnd()<.08)m.frozen=1}
     if(sp.leech)S.leech=Math.min(4,S.leech+sp.leech);if(sp.mleech)S.mleech=Math.min(4,S.mleech+sp.mleech)}
   if(m.life>0)return false;kill(m,a,push,sp,depth|0);return true }
-function kill(m,a,push,sp,depth){
-  S.kills++;S.p.life=Math.min(P.life,S.p.life+(S.dead?0:P.lkill));if(P.U.shroud){S.rush=Math.min(20,S.rush+1);S.rushT=4}{const f=(m.boss?0:m.elite?24:m.rare?T.flask.rare:m.set==='blue'?T.flask.magic:T.flask.ghoul)*HARD.dry*P.flaskM;S.p.flask=Math.min(P.flask,S.p.flask+f);S.p.mflask=Math.min(P.flask,S.p.mflask+f)}
+function kill(m,a,push,sp,depth){if(S.focus===m)S.focus=null;const fake=!!m.raised;
+  S.kills++;if(!fake){S.p.life=Math.min(P.life,S.p.life+(S.dead?0:P.lkill));if(P.U.shroud){S.rush=Math.min(20,S.rush+1);S.rushT=4}}{const f=fake?0:(m.boss?0:m.elite?24:m.rare?T.flask.rare:m.set==='blue'?T.flask.magic:T.flask.ghoul)*HARD.dry*P.flaskM;S.p.flask=Math.min(P.flask,S.p.flask+f);S.p.mflask=Math.min(P.flask,S.p.mflask+f)}
   bits(m.rare?40:9,m.x,m.y,'#7d1219',m.rare?300:190,m.rare?6:4);decal({i:A.blood[rnd(3)|0],x:m.x,y:m.y+12,f:rnd()<.5?-1:1,s:m.rare?2:1});
   decal({i:look(m).n[m.id%4],x:m.x,y:m.y,f:m.f,s:m.s*.95,body:1,mt:m.type,mid:m.id,big:m.rare,look:look(m),vx:Math.cos(a)*push*1.4,vy:Math.sin(a)*push*1.4,r:0,rt:(Math.cos(a)<0?-1:1)*1.5});snd.die(m);loot(m);
   if(m.elite){S.slams=S.slams.filter(s=>s.who!==m.name&&s.by!==m);S.charges=S.charges.filter(c=>c.m!==m);S.shake=9;S.stop=.07;snd.burst(m)}else if(m.rare){S.slams=[];S.charges=[];S.spit=[];S.shake=14;S.stop=.12;snd.rareDie(m);S.say={t:3.5,c:'#f2d45c',s:m.boss?'The Abbot is dead. Take the portal.':'The way out is open'};if(m.boss)for(const q of S.mobs)if(q!==m&&q.life>0)S.booms.push({x:q.x,y:q.y,t:rnd(.7,.1),n:9999,R:40,sp:null,depth:9})}
   if(m.burnT>0&&sp?.burn)for(const q of S.mobs)if(q!==m&&q.life>0&&Math.hypot(q.x-m.x,q.y-m.y)<85){q.burn=Math.max(q.burnT>0?q.burn:0,m.burn*.75);q.burnT=3;q.burnSp=sp;wake(q.pack)}
-  if(sp?.burst&&depth<(P.U.mitts?24:T.caps.depth))S.booms.push({x:m.x,y:m.y,t:.09,n:Math.min(m.max,320*HARD.life)*sp.burst,R:(P.U.mitts?82:60)*sp.area,sp,depth:depth+1}) }
+  if(!fake&&sp?.burst&&depth<(P.U.mitts?24:T.caps.depth))S.booms.push({x:m.x,y:m.y,t:.09,n:Math.min(m.max,320*HARD.life)*sp.burst,R:(P.U.mitts?82:60)*sp.area,sp,depth:depth+1}) }
 // loot falls on the floor, you have to walk over it
 function loot(m){if(m.raised)return;spoils(m);const L=HARD.loot,t=V.run?.tier||1,coin=(n,k)=>{for(let i=0;i<k;i++)fall(m,{gold:Math.max(1,Math.round(n*rnd(1.3,.7)*HARD.gold*L*P.gold))})},gem=f=>fall(m,{gem:randomGem(t,f)});
   if(m.boss){coin(11,9);gem(1);gem(1);gem(0);if(rnd()<L-1)gem(0)}
@@ -1199,7 +1199,7 @@ function wish0(){if(pad.move)return pad.move;let x=(keys.KeyD||keys.ArrowRight?1
 /* ---------- one creature, one step ---------- */
 // turns around only after wanting to for a moment, so nothing can flicker left and right
 function turn(m,x,dt){const f=x<0?-1:1;if(!x||f===m.f){m.turnT=0;return}m.turnT=(m.turnT||0)+dt;if(m.turnT>.14){m.f=f;m.turnT=0}}
-function mobStep(m,dt){ const p=S.p,G=T.ghoul,k=m.pack,dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy)||1;m.flash-=dt;
+function mobStep(m,dt){ const tn=m.pack.awake&&!m.type.startsWith('archer')&&m.type!=='leaper'?taunter(m):null,p=tn||S.p,G=T.ghoul,k=m.pack,dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy)||1;m.flash-=dt;
     if(!k.awake){ if(!k.roam){m.breath=(m.breath||0)+dt;return}
       // a sleeping pack strolls somewhere near home, stops, looks around, and picks a new spot
       if(k.tk!==S.tick){k.tk=S.tick;if(k.wait===undefined){k.wait=rnd(3);k.ox=k.oy=0}if(k.wait>0){k.wait-=dt;if(k.wait<=0){const a=rnd(TAU),r=rnd(130,40);k.ox=Math.cos(a)*r;k.oy=Math.sin(a)*r*.85;k.go=rnd(4.5,2.5)}}else if((k.go-=dt)<=0)k.wait=rnd(3.5,1)}
@@ -1213,7 +1213,7 @@ function mobStep(m,dt){ const p=S.p,G=T.ghoul,k=m.pack,dx=p.x-m.x,dy=p.y-m.y,d=M
     else if(m.type==='archer')sp=aim(m,d,dt,sp);
     else if(m.type==='leaper')sp=pounce(m,d,dt,sp);
     else if(m.rare)sp=m.boss?abbot(m,d,dt,sp):brain(m,d,dt,sp);
-    else{ if(m.wind>0){sp=0;m.wind-=dt;if(m.wind<=0){m.wind=0;m.rest=G.recover;snd.claw(m);{const lu=130*Math.max(0,Math.min(1,(d-20)/40));m.kx+=dx/d*lu;m.ky+=dy/d*lu}if(d<G.reach+14)hurt(m.dmg,m.set==='blue'?'a '+m.pack.magic.name+' ghoul':'a ghoul')}}
+    else{ if(m.wind>0){sp=0;m.wind-=dt;if(m.wind<=0){m.wind=0;m.rest=G.recover;snd.claw(m);{const lu=130*Math.max(0,Math.min(1,(d-20)/40));m.kx+=dx/d*lu;m.ky+=dy/d*lu}if(d<G.reach+14){if(tn)hitPal(tn,m.dmg);else hurt(m.dmg,m.set==='blue'?'a '+m.pack.magic.name+' ghoul':'a ghoul')}}}
       else if(m.rest>0){m.rest-=dt;sp*=.25}
       else if(d<G.reach&&m.see){m.wind=G.windup;sp=0}
       if(d<G.reach*.7)sp=0 }
@@ -1237,7 +1237,7 @@ function step(dt){
     if(p.heal>0){p.heal-=dt;p.life=Math.min(PL,p.life+T.flask.heal*P.heal/T.flask.time*dt);if(S.tick%4===0)S.bits.push({x:p.x+rnd(12,-12),y:p.y+rnd(8,-8),z:0,vx:0,vy:0,vz:130,t:.4,col:'#ff5a5f',s:3})}
     // auto-aim: nearest ghoul that is awake, on screen and not behind a wall. Sleepers are yours to wake.
     p.cast-=dt;p.recoil=Math.max(0,p.recoil-dt*7);let t=null,bd=BS.main.range;const hw=W/Z/2,hh=H/Z/2;
-    for(const m of S.mobs){if(!m.pack.awake)continue;const d=Math.hypot(m.x-p.x,m.y-p.y)-(m.rare?20:0);if(d<bd&&onScreen(m.x,m.y)&&los(p.x,p.y,m.x,m.y)){bd=d;t=m}}
+    t=autoTarget(p,bd);
     if(t){p.face=t.x<p.x?-1:1;if(p.cast<=0){p.cast=BS.main.every;castMain(t)}}
     else if(Math.abs(p.vx)>10)p.face=p.vx<0?-1:1;
     if(S.tick%10===1){S.flow=field(p.x,p.y);const cx=Math.floor(p.x/C),cy=Math.floor(p.y/C);for(let j=-5;j<6;j++)for(let i=-4;i<5;i++){const k=at(cx+i,cy+j);if(k>=0&&S.flow[k]<11)S.z.seen[k]=1}}
@@ -1416,7 +1416,7 @@ const EL={ash:{c:[1,.27,.035],p:[1,.56,.18],d:[.45,.04,.008]},thunder:{c:[.10,.2
 /* ---------- camera ---------- */
 const cam={yaw:0,zoom:1,want:0,wz:1,el:50*Math.PI/180,eye:[0,0,0],f:[0,1,0],r:[1,0,0],u:[0,0,1],vp:new Float32Array(16),t:[0,0,.7]}, TF_=Math.tan(15*Math.PI/180);
 const turnIn=(x,y)=>{const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw);return[x*c-y*s,x*s+y*c]}; // a direction on the screen to a direction in the game
-function aimCamera(dt){cam.yaw+=(cam.want-cam.yaw)*(1-Math.exp(-14*dt));cam.zoom+=(cam.wz-cam.zoom)*(1-Math.exp(-12*dt));
+function aimCamera(dt){cam.yaw+=(cam.want-cam.yaw)*(1-Math.exp(-14*dt));bossZ+=((S&&!S.haven&&bossNear()?1/1.15:1)-bossZ)*(1-Math.exp(-2.5*dt));cam.zoom+=(cam.wz*bossZ-cam.zoom)*(1-Math.exp(-12*dt));
   const sh=calm?0:S.shake*.018,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),ce=Math.cos(cam.el),se=Math.sin(cam.el),d=H/2/(TF_*U*Z*cam.zoom*1.28);
   const t=cam.t=[wx(S.cam.x)+rnd(sh,-sh),wy(S.cam.y)+rnd(sh,-sh),.55];cam.f=[sy*ce,cy*ce,-se];cam.r=[cy,-sy,0];cam.u=[sy*se,cy*se,ce];cam.d=d;cam.eye=[t[0]-cam.f[0]*d,t[1]-cam.f[1]*d,t[2]-cam.f[2]*d];
   const n=Math.max(.5,d-14),fr=d+45,sx=1/(TF_*W/H),sy_=1/TF_,a=(fr+n)/(fr-n),b=-2*fr*n/(fr-n),e=cam.eye,dot=v=>v[0]*e[0]+v[1]*e[1]+v[2]*e[2],{r,u,f}=cam,V=cam.vp;
@@ -1586,6 +1586,7 @@ function drawHero(dt){const p=S.p,X=wx(p.x),Y=wy(p.y),e=el(BS.main);let hand=[X,
   S.hand=hand;S.rune=null;if(BS.main.arc&&!S.dead){const e2=el(BS.main),R_=[hand[0],hand[1],hand[2]+.5+.05*Math.sin(GT*3)];S.rune=R_;put3('rune',R_[0],R_[1],GT*1.6,1.25+.25*p.recoil,{z:R_[2],g:[e2.c[0],e2.c[1],e2.c[2],.12+.3*p.recoil]});puff(R_[0],R_[1],R_[2],.12+.12*p.recoil,e2.c,.5+.6*p.recoil);puff(R_[0],R_[1],R_[2],.05,e2.p,1);lamp(R_[0],R_[1],R_[2],4,e2.c,.8+2*p.recoil)}if(HERO&&HERO.v&&HERO.v.ot<.09&&!S.dead){const u=HERO.v.ot/.09;puff(hand[0],hand[1],hand[2],.35*(1-u)+.08,e.c,.9*(1-u));puff(hand[0],hand[1],hand[2],.12,e.p,1.2*(1-u))}if(!S.dead){const u=.5+p.recoil*.9;puff(hand[0],hand[1],hand[2],.20+p.recoil*.16,e.c,u);puff(hand[0],hand[1],hand[2],.07+p.recoil*.06,e.p,u);lamp(hand[0],hand[1],hand[2]+.2,5.2,e.c,1.0+p.recoil*2.2);lamp(X,Y,2.6,4.5,[.75,.80,1],.55);flat(5,X,Y,0,.8,.8,0,[.25,.5,.45],.16)}}
 function effects(dt){const p=S.p;
   for(const d of S.decals)if(!d.body){const b=d.i!==A.scorch,s=(d.s||1)*(b?.75:.95);{const wt=BCH&&S.z.fine?S.z.fine.t[Math.floor((d.y)/S.z.fine.FC)*S.z.fine.FN+Math.floor(d.x/S.z.fine.FC)]:3,wa=wt<=1;flat(b?0:1,d.x/U,wy(d.y-8),hash(d.x,d.y)*6,s*(wa?1.4:1),s*(wa?1.4:1),wa?.25:0,b?(wa?BLD(.55,.07,.05):BLD(.42,.03,.026)):[.007,.005,.005],hash(d.y,d.x),.008+hash(d.x)*.004)}}
+  if(S.focus&&S.focus.life>0&&!S.haven){const f=S.focus,sz=f.boss?2.05:f.rare?1.6:1;flat(5,wx(f.x),wy(f.y),GT*1.2,.9*sz,.9*sz,0,[.3,1.6,1.2],.9)}
   for(const s of S.slams)flat(2,s.x/U,-s.y/U-.1,0,s.R/U,s.R/U,1-s.t/s.d,[1.1,.06,.03],1,.03);
   for(const{m,w}of S.charges)if(m.ch&&m.ch.up>0){const l=T.rare.chargeLen/U/2,a=-m.ch.a;flat(3,wx(m.x)+Math.cos(a)*l,wy(m.y)+Math.sin(a)*l,a,l,T.rare.chargeW/U,1-m.ch.up/w,[1.1,.06,.03],1,.03)}
   for(const m of S.mobs){if(m.type==='archer'&&m.wind>0){const on=m.wind<T.archer.lock,l=165/U,a=-m.aim;flat(3,wx(m.x)+Math.cos(a)*l,wy(m.y)+Math.sin(a)*l,a,l,(on?5:2.5)/U,1,[1.2,.10,.05],1,.03)}if(m.type==='leaper'&&m.to&&(m.wind>0||m.air>0))flat(2,m.to[0]/U,wy(m.to[1]),0,T.leaper.R/U,T.leaper.R/U,m.wind>0?.6*(1-m.wind/T.leaper.windup):1-.4*m.air/T.leaper.air,[1.1,.06,.03],1,.03)}
@@ -1972,7 +1973,7 @@ function pollPad(now){const g=padNow();pad.g=g;if(!g){pad.move=null;if(aimer.id=
     // right stick shows where a skill will land, without it a skill picks the biggest group
     if(A_&&!down[11]&&(aimer.id===null||aimer.id==='pad'))Object.assign(aimer,{id:'pad',i:BS.s[pad.last]?pad.last:Math.max(0,BS.s.findIndex(Boolean)),dx:A_[0]*PULL,dy:A_[1]*PULL});else if(aimer.id==='pad')aimer.id=null;
     const go=i=>{if(!BS.s[i])return;pad.last=i;if(aimer.id==='pad'){aimer.i=i;cast(i,aiming()?aimSpot():undefined)}else cast(i)};
-    if(hit(4)||hit(0))dash();if(hit(7))go(0);if(hit(5))go(1);if(hit(6))go(2);if(hit(2))sip();if(hit(3))sipMana();if(hit(8))portal();if(hit(9))pause();if(hit(1)){if(S.haven&&S.near)openNpc(S.near);else ovToggle(RIGHT_T.includes(tab)?tab:'gems')}
+    if(hit(4)||hit(0))dash();if(hit(7))go(0);if(hit(5))go(1);if(hit(6))go(2);if(hit(2))sip();if(hit(3))sipMana();if(hit(8))portal();if(hit(9))pause();if(hit(10))cycleFocus();if(hit(1)){if(S.haven&&S.near)openNpc(S.near);else ovToggle(RIGHT_T.includes(tab)?tab:'gems')}
     if(S.p.hurt===0||S.p.hurt<pad.hurt)rumble(g,140,.6);pad.hurt=S.p.hurt}
   else if(using==='pad'||ovl){if(aimer.id==='pad')aimer.id=null;menuPad(now,hit,down,L,A_)}
   pad.was=down}
@@ -2051,7 +2052,36 @@ const UI_SLOT={"weapon": "data:image/webp;base64,UklGRhYJAABXRUJQVlA4WAoAAAAQAAA
   const m=document.createElement('div');m.id='mapfr';m.innerHTML='<img alt="" src="'+UI_MAP+'">';$('map').after(m);
   const sync=()=>{const c=$('map');if(c.hidden||!c.offsetWidth){m.hidden=true;return}m.hidden=false;const a=c.offsetParent?c:null;m.style.cssText=`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px`};setInterval(sync,300);addEventListener('resize',sync);
   const b=$('boot');if(b)setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity=0;setTimeout(()=>b.remove(),520)},150)})();
-window.exile={ovOpen,ovClose,ovToggle,openMapPortal,enterPortal,openNpc_:n=>openNpc(n),get ovl(){return ovl},get tab_(){return tab},toHaven,blocked,get mode(){return mode},T,FX,cam,K3,get L3(){return L3},get HERO(){return HERO},get draws(){return{lights:LG.length,puffs:PF.length/12,lines:LN.length/12,flats:FL.length/12}},onScreen,floorAt,project,heroLook,UNIQ,EQ,kindOf,makeItem,grade,score,itName,itemBy,gearSum,modV,TINK,PTS,spoils,rollMods,get HARD(){return HARD},set pickI(v){pickI=v},twins,rules,pad,step_,spots,get using(){return using},get lit(){return lit&&keyOf(lit)},burst,get qual(){return qual},SUP,SKILL,SKSLOT,SETS,get rot(){return rot},get W(){return W},get H(){return H},get V(){return V},set V(v){V=clean(v);build()},get P(){return P},get BS(){return BS},get S(){return S},get mode(){return mode},build,bestSpot,step,draw,field,downhill,dash,cast,compile,size,loc,clean,sip,sipMana,portal,los,solid,openRun,enterZone,goHome,back,hideout,ACT,lvlCost,pasCost,SLOT,PAS,info,isSkill,set pick(v){pick=v},set tab(v){tab=v},drive(v){bot=v}};
+
+/* ---------- targeting ---------- */
+let TMODE='smart';try{TMODE=localStorage.getItem('exile.target')||'smart'}catch{}
+const TMODES={smart:'Smart',nearest:'Nearest',manual:'Manual focus'};
+function tLabel(){const b=$('tgt');if(b)b.textContent='Targeting: '+TMODES[TMODE]}
+function canHit(p,m,range){if(!m||m.life<=0||!m.pack.awake)return false;const d=Math.hypot(m.x-p.x,m.y-p.y)-(m.rare?20:0);return d<range&&onScreen(m.x,m.y)&&los(p.x,p.y,m.x,m.y)}
+// a shield that faces you (the coffin guard's lid, later) makes an enemy a bad pick while anything else is in range
+const shielded=(m,p)=>m.lid!=null&&Math.abs(wrapA(Math.atan2(p.y-m.y,p.x-m.x)-m.lid))<.61;
+function autoTarget(p,range){const f=S.focus;if(f&&(f.life<=0||!S.mobs.includes(f)))S.focus=null;
+  if(S.focus&&canHit(p,S.focus,range*1.15))return S.focus;   // your pick wins while it can be hit
+  if(TMODE==='manual')return null;                           // manual: only what you picked
+  let best=null,bs=-1e9;for(const m of S.mobs){if(!canHit(p,m,range))continue;const d=Math.hypot(m.x-p.x,m.y-p.y)-(m.rare?20:0);let s=-d;
+    if(TMODE==='smart'){if(m.doomT>0)s+=1e5;else if(m.prio)s+=5e4;if(shielded(m,p))s-=2e5}
+    if(s>bs){bs=s;best=m}}return best}
+function focusAt(x,y){let b=null,bd=46;for(const m of S.mobs){if(m.life<=0)continue;const d=Math.hypot(m.x-x,m.y-6-y);if(d<bd+m.r*.5){bd=d;b=m}}if(b){S.focus=b;wake(b.pack);return true}return false}
+function cycleFocus(){const p=S.p,c=S.mobs.filter(m=>canHit(p,m,BS.main.range*1.15)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));if(!c.length){S.focus=null;return}const i=c.indexOf(S.focus);S.focus=c[(i+1)%c.length]}
+// a short tap or click on an enemy focuses it (in a run); in the hideout the same tap walks to an NPC
+addEventListener('pointerup',e=>{if(!S||S.haven||mode!=='play'||e.target!==cv||!tapD||e.pointerId!==tapD.id)return;if(performance.now()-tapD.t>350||Math.hypot(e.clientX-tapD.x,e.clientY-tapD.y)>12)return;const[x,y]=floorAt(...loc(e),0);focusAt(x,y)},true);
+/* ---------- boss camera and edge warnings ---------- */
+let bossZ=1;function bossNear(){const p=S.p;for(const m of S.mobs)if(m.boss&&m.life>0&&m.pack.awake&&Math.hypot(m.x-p.x,m.y-p.y)<700)return true;return false}
+function edgeWarn(now){if(mode!=='play'||!S||S.haven)return;const M=30,pts=[];for(const s of S.slams)pts.push([s.x,s.y,s.t]);for(const{m}of S.charges)if(m.ch&&m.ch.up>0)pts.push([m.x,m.y,m.ch.up]);
+  for(const[x,y]of pts){if(onScreen(x,y))continue;const q=project(wx(x),wy(y),.3);let sx=q[0],sy=q[1];if(q[2]<0){sx=W-sx;sy=H-sy}const cx=W/2,cy=H/2,dx=sx-cx,dy=sy-cy,k=Math.min((cx-M)/Math.abs(dx||1e-6),(cy-M)/Math.abs(dy||1e-6)),ex=cx+dx*k,ey=cy+dy*k,a=Math.atan2(dy,dx);
+    g.save();g.translate(ex,ey);g.rotate(a);g.globalAlpha=.65+.35*Math.sin(now/90);g.fillStyle='#ff3b2a';g.shadowColor='#ff2a10';g.shadowBlur=18;g.beginPath();g.moveTo(16,0);g.lineTo(-10,-13);g.lineTo(-5,0);g.lineTo(-10,13);g.closePath();g.fill();g.restore()}}
+{const ov_=overlay;overlay=function(now){ov_(now);edgeWarn(now)}}
+/* ---------- taunt ---------- */
+function taunter(m){if(m.rare||m.boss||m.raised===2)return null;let b=null,bd=260;for(const a of S.pals){if(!a.taunt||a.life<=0)continue;const d=Math.hypot(a.x-m.x,a.y-m.y);if(d<bd&&los(m.x,m.y,a.x,a.y)){bd=d;b=a}}return b}
+function hitPal(a,n){a.life-=n;a.hit=1;bits(4,a.x,a.y,'#cfc6b0',90)}
+
+$('tgt').onclick=()=>{const k=Object.keys(TMODES);TMODE=k[(k.indexOf(TMODE)+1)%k.length];try{localStorage.setItem('exile.target',TMODE)}catch{}tLabel()};tLabel();
+window.exile={autoTarget,focusAt,cycleFocus,kill,hitMob,ghoulAt,servant,spawnBoss,get TMODE(){return TMODE},set TMODE(v){TMODE=v},get bossZ(){return bossZ},taunter,ovOpen,ovClose,ovToggle,openMapPortal,enterPortal,openNpc_:n=>openNpc(n),get ovl(){return ovl},get tab_(){return tab},toHaven,blocked,get mode(){return mode},T,FX,cam,K3,get L3(){return L3},get HERO(){return HERO},get draws(){return{lights:LG.length,puffs:PF.length/12,lines:LN.length/12,flats:FL.length/12}},onScreen,floorAt,project,heroLook,UNIQ,EQ,kindOf,makeItem,grade,score,itName,itemBy,gearSum,modV,TINK,PTS,spoils,rollMods,get HARD(){return HARD},set pickI(v){pickI=v},twins,rules,pad,step_,spots,get using(){return using},get lit(){return lit&&keyOf(lit)},burst,get qual(){return qual},SUP,SKILL,SKSLOT,SETS,get rot(){return rot},get W(){return W},get H(){return H},get V(){return V},set V(v){V=clean(v);build()},get P(){return P},get BS(){return BS},get S(){return S},get mode(){return mode},build,bestSpot,step,draw,field,downhill,dash,cast,compile,size,loc,clean,sip,sipMana,portal,los,solid,openRun,enterZone,goHome,back,hideout,ACT,lvlCost,pasCost,SLOT,PAS,info,isSkill,set pick(v){pick=v},set tab(v){tab=v},drive(v){bot=v}};
 }
 </script>
 </body>

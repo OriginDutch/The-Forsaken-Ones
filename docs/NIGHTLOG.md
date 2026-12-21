@@ -17,3 +17,13 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - **For you to judge:** I put the globe frames on the flask buttons, not as big Diablo-style life/mana globes. Real globes would move the life/mana bars into the bottom corners, which is a layout change, so that's your call. Region emblems, rarity bars, frame_key and the checkbox/toggle set are cut and ready but have no place yet (atlas, items, settings).
   - Title still says "Untitled exile game". Is the game called The Forsaken Ones now? Not changing it without you.
   - Screenshots: `docs/night/a1_*.jpg`.
+- 00:50 **A2 (Step 2, systems) done**, test copy updated. `tools/systems.py`, test `tests/s8_systems.js` (21 checks), s6 errors 0, s7 34/34.
+  - Targeting modes: Smart (Doom-marked > priority enemies > nearest; an enemy whose shield faces you is skipped while anything else is in range), Nearest, Manual focus. The mode button sits next to Sound in the pause screen and is remembered.
+  - Tap or click an enemy to focus it; a teal ring on the ground marks it. Your pick wins as long as it can be hit; in Manual the auto skill fires only at your pick. Killing it clears the focus.
+  - Hooks are ready for what comes later: `m.doomT` (Doom mark), `m.prio` (bell-ringer, wisp mother, open furnace), `m.lid` (coffin guard's facing).
+  - Summoned enemies (raised by rares now, crawlers/wisps later) give nothing: they already gave no loot, but they still filled flasks, gave life on kill, Shroud stacks and burst chains. Fixed.
+  - Boss camera: zooms out 15% while a boss is awake within 700, eases back afterwards.
+  - Edge warnings: a boss or rare slam or charge that starts off-screen shows a pulsing red arrow on that edge of the screen.
+  - Taunt: a minion with `taunt` pulls normal and magic melee enemies within 260 (they walk to it and hit it instead of you); rares and bosses ignore it. Archers and leapers still aim at you, since they have their own aim code. That gets done when the Bone colossus (the first taunter) is built.
+  - Projectiles already stop at the first enemy they touch and lobbed skills already fly over, so no change was needed there.
+  - **My choices, for you to check:** L3 cycles targets on a controller (the only free button). The targeting setting lives in the pause screen, because there's no settings window yet.
