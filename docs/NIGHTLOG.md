@@ -1,0 +1,19 @@
+# Night log, 22 Dec 2026
+
+Marcel is asleep until about 06:45. Queue (decided work gets built in the test copy; everything else is prep or experiment for him to judge):
+A1 UI art · A2 systems · A3 inventory · A4 skills · A5 enemies · A6 bosses · A7 controller · A8 phone
+B9 speed · B10 tests · B11 repo tidy
+C12 7 bosses · C13 atlas mockup · C14 backlog proposals · C15 archetypes · C16 sounds · C17 balance sheet
+D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; two tones) · E23-24 big zone experiment · F25 interactables experiment
+
+## Log
+- 00:16 started. A1: UI art into windows, HUD, start, loading, death.
+- 00:35 **A1 done** (test copy updated, commit below). Cut 45 pieces from the 27 sheets (`tools/uicut.py`), embedded as webp (`tools/uiart.py`, +0.7 MB).
+  - Windows: panel background, bronze frame (9-slice), title plate, painted tabs (teal underline = active), primary/secondary buttons, bone close button, coin by gold, divider lines, sockets for gems, cell + painted silhouettes for empty gear slots, tooltip plate for the item sheet.
+  - NPC faces in window headers: Odo (trader), Sister Vey (gem cutter), map device. Brann, Ilse and the Mourner have no portrait art yet.
+  - HUD: skill ring on all round buttons, the red/blue globe frames on the two flask buttons, minimap frame, boss bar frame on the rare/boss life bar.
+  - Screens: cover art on the start screen (wide on PC and sideways phone, tall on upright phone) with the sigil above the title, death art on "You died" (a win keeps the plain screen), panel background on pause, loading screen while the 16 MB file comes in, sigil as tab icon.
+  - Bugs found on the way: a closed window stayed visible (my CSS beat `hidden`); "Talk to Odo" followed you into the run. Both fixed, s7 now checks what is really visible (34 checks).
+  - **For you to judge:** I put the globe frames on the flask buttons, not as big Diablo-style life/mana globes. Real globes would move the life/mana bars into the bottom corners, which is a layout change, so that's your call. Region emblems, rarity bars, frame_key and the checkbox/toggle set are cut and ready but have no place yet (atlas, items, settings).
+  - Title still says "Untitled exile game". Is the game called The Forsaken Ones now? Not changing it without you.
+  - Screenshots: `docs/night/a1_*.jpg`.

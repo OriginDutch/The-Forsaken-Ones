@@ -1,7 +1,7 @@
-node_modules/
-__pycache__/
+*.bak*
 *.pyc
+.DS_Store
+__pycache__/
+node_modules/
 tests/*.jpg
 tests/*.png
-*.bak*
-.DS_Store

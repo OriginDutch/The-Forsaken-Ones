@@ -25,6 +25,7 @@ for(const dev of [{w:1280,h:720,n:'pc'},{w:390,h:844,touch:1,dpr:2,n:'phone'},{w
   await p.evaluate(()=>{const S=exile.S;S.cam.x=S.p.x;S.cam.y=S.p.y;vid(12)});await p.shot(`w_${dev.n}_portal`);
   // walking into it starts the run
   st=await p.evaluate(()=>{const E=exile,S=E.S;S.p.x=S.z.exit.x;S.p.y=S.z.exit.y;vid(40);return{haven:!!E.S.haven,run:!!E.V.run,mode:E.mode}});ok(!st.haven&&st.run&&st.mode==='play',dev.n+' walking in starts the run',JSON.stringify(st));
+  st=await p.evaluate(()=>({w:document.getElementById('hide').offsetWidth,talk:document.getElementById('talk')?document.getElementById('talk').offsetWidth:0}));ok(st.w===0,dev.n+' no window visible in the run',JSON.stringify(st));
   // a window during a run: phone pauses, PC keeps running
   st=await p.evaluate(()=>{const E=exile;E.T.player.grace=1e9;const t=E.S.tick;E.ovToggle('gear');for(let i=0;i<30;i++)beat(TT+=17);const d=E.S.tick-t;E.ovClose();return{d,ovl:E.ovl}});
   ok(dev.touch?st.d===0:st.d>0,dev.n+(dev.touch?' run pauses under the sheet':' run keeps going behind the window'),'ticks '+st.d);

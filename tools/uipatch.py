@@ -4,6 +4,7 @@
 # - NPCs are the doors; clicking or tapping one walks you there. The map device opens a portal in the world that you walk into.
 # - I / G / P open gear, gems and passives anywhere, also during a run. Escape or the X closes. On a phone a run pauses while a sheet is open.
 CSS = """<style>
+#hide.ov[hidden]{display:none!important}
 #hide.ov{position:fixed!important;display:flex!important;flex-direction:column;z-index:20;background:#120d0ef5;border:1px solid #6b5232;box-shadow:0 10px 40px #000a,inset 0 0 0 3px #120e0c,inset 0 0 0 4px #3b2d22;touch-action:auto}
 #hide.ov header{display:flex;align-items:center;gap:12px;padding:12px 14px 6px}
 #hide.ov h2{font-size:26px!important;flex:1}
@@ -43,13 +44,13 @@ const RIGHT_T=['gems','gear','passives'];
 function ovOpen(){ovl=true;const h=$('hide');if(!S.haven&&!RIGHT_T.includes(tab))tab='gems';const r=RIGHT_T.includes(tab);h.classList.add('ov');h.classList.toggle('side-r',r);h.classList.toggle('side-l',!r);h.classList.toggle('tmap',tab==='map');
   const t=h.querySelector('h2');if(t)t.textContent=ovNpc?ovNpc.name.split(',')[0]:r?'Character':'Map device';
 TALK.hidden=true;$('bagbtn').hidden=true;document.body.classList.toggle('pad',using==='pad')}
-function ovClose(){if(!ovl)return;ovl=false;ovNpc=null;pick=pickI=null;const h=$('hide');h.hidden=true;$('sheet').hidden=true;h.classList.remove('picked');if(mode==='play'){$('bagbtn').hidden=false}}
+function ovClose(){if(!ovl)return;ovl=false;ovNpc=null;pick=pickI=null;const h=$('hide');h.hidden=true;$('sheet').hidden=true;h.classList.remove('picked','ov');TALK.hidden=true;if(mode==='play'){$('bagbtn').hidden=false}}
 function ovToggle(t){if(mode!=='play'||S.dead)return;if(ovl&&tab===t&&RIGHT_T.includes(t))return ovClose();ovNpc=null;tab=t;pick=pickI=null;hideout()}
 function openMapPortal(){const d=S.z.npcs&&S.z.npcs.find(n=>n.k==='map_device');if(!d)return;const p=S.p,O=[[130,50],[-130,50],[130,-20],[-130,-20],[0,140]];let q=null;for(const[ox,oy]of O){const x=d.x+ox,y=d.y+oy;if(!solid(x,y+12)&&Math.hypot(x-p.x,y-p.y)>80){q={x,y};break}}S.z.exit=q||{x:d.x+130,y:d.y+50};ovClose();snd.wake&&snd.wake();S.say={t:2.5,c:'#86f2d6',s:'The portal is open. Walk in.'}}
-function enterPortal(){S.z.exit={x:-1e5,y:-1e5};ovClose();audio();if(!V.run)openRun();else if(live)back();else enterZone()}
+function enterPortal(){S.z.exit={x:-1e5,y:-1e5};ovClose();TALK.hidden=true;audio();if(!V.run)openRun();else if(live)back();else enterZone()}
 (()=>{const h=$('hide').querySelector('header');if(h&&!$('ovx')){const b=document.createElement('button');b.id='ovx';b.setAttribute('aria-label','Close');b.textContent='\u2715';b.onclick=e=>{e.stopPropagation();ovClose()};h.appendChild(b)}
   const g=document.createElement('button');g.id='bagbtn';g.className='act';g.setAttribute('aria-label','Character: gear, gems and passives');g.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>';g.onclick=e=>{e.stopPropagation();ovToggle(RIGHT_T.includes(tab)?tab:'gems')};document.body.appendChild(g);g.hidden=true;
-  const place=()=>{const p=$('port').getBoundingClientRect();g.style.top=(p.bottom?p.bottom+10:250)+'px'};addEventListener('resize',place);setTimeout(place,500);setInterval(()=>{if(mode==='play'&&!ovl){g.hidden=false;place()}else g.hidden=true},400)})();
+  const place=()=>{const p=$('port').getBoundingClientRect();g.style.top=(p.bottom?p.bottom+10:250)+'px'};addEventListener('resize',place);setTimeout(place,500);setInterval(()=>{if(!S||!S.haven||mode!=='play')TALK.hidden=true;if(mode==='play'&&!ovl){g.hidden=false;place()}else g.hidden=true},250)})();
 addEventListener('pointerdown',e=>{tapD={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}},true);
 addEventListener('pointerup',e=>{if(!S||!S.haven||mode!=='play'||ovl||e.target!==cv||!tapD||e.pointerId!==tapD.id)return;if(performance.now()-tapD.t>350||Math.hypot(e.clientX-tapD.x,e.clientY-tapD.y)>12)return;
   const[x,y]=floorAt(...loc(e),0);let b=null,bd=60;for(const n of S.z.npcs){const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;b=n}}if(b){S.goNpc=b}},true);
