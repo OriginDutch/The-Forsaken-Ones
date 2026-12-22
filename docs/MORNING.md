@@ -24,17 +24,17 @@ Everything from the night, in one place. The full log with times and screenshots
 **Experiment copy ("Forsaken Ones experiment")**
 - Big zones (E23–24).
 - Interactables: breakables, a chest and a shrine (F25).
-- Two rigged enemies on the shared skeleton (A5 prototype): a bandit cutthroat and a barbarian raider.
+- Rigged enemies (A5 prototype): a bandit cutthroat and a barbarian raider on the shared humanoid skeleton, and a hound on a new four-legged skeleton.
 
 **Design doc**
 - Two suggestions are waiting for you: the hero choice replacing "necromancer", and a summary of the night.
 
 ## Half done
-- A5/A6, enemy and boss rigs: two humanoids as a prototype (the cutthroat and the raider). Beasts and bosses aren't started.
+- A5/A6, enemy and boss rigs: two humanoids and one beast as a prototype. Bosses aren't started, and the hound's feet slide a little (no IK).
 - Interactables: the sounds are borrowed, and the chest and shrine use stand-in models (the stash and the obelisk).
 
 ## Needs your input
-1. **Rigs:** is the shared skeleton the way to go for the other humanoids? A four-legged skeleton would be needed for beasts.
+1. **Rigs:** is the two-skeleton approach (humanoid and four-legged) the way to go? Should the cutthroat, raider and hound get numbers of their own instead of the ghoul's and the leaper's?
 2. **Big zones:** is this size right, should enemy density drop, and is the load time OK on your phone?
 3. **Interactables:** keep them? If yes, which chest name (see the proposals doc)?
 4. **Story:** which option, and how many acts?
