@@ -1,6 +1,6 @@
 # The Forsaken Ones: decisions so far and open questions
 
-Status as of 23 December 2026, updated after the shared medicine-run quest and Beast Pens escape-route discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
+Status as of 23 December 2026, updated after the Beast Pens, pre-imperial ruins and Torven's first undead encounter discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
 
 Earlier documents this builds on, and replaces where they differ:
 - Campaign Design Document v0.1
@@ -69,7 +69,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - The player picks a hero. Each hero has their **own fixed voice and set of voice lines**.
 - Start with **one hero**: work out everything they need through the campaign and the endgame, then make the lines good (not cringe).
 - The story revolves around **the hero you're playing**. Every hero fights the same fights in the same order; each has their own reason for fighting them. The main story is broadly the same for all heroes; small interactions, lines and reactions differ.
-- Each hero has their own short starting zones before the campaign converges. All heroes must have the **same number of zones, of roughly the same length**. Develop the other heroes’ specific routes when we get to them. Torven has two introductory zones; two introductory zones plus nine shared zones (11 total) is the current working proposal, not a finalized route.
+- Each hero has their own short starting zones before the campaign converges. All heroes must have the **same number of zones, of roughly the same length**. Develop the other heroes’ specific routes when we get to them. Torven has two introductory zones; the earlier two-plus-nine (11 total) route remains a working scope reference, not a finalized route. A separate mine zone may change the total within the agreed 10–15 range; all heroes must still have equivalent counts and length.
 
 **Open**
 - The other heroes (concepts, origins, voices).
@@ -87,6 +87,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - Personality: **tired and blunt**, but also compassionate, pragmatic, quietly defiant, and capable of understated humour.
 - He treats the dead he raises **with respect, and it bothers him**. "The dead are not his servants. They are his responsibility." What he raises, he lays back to rest. He does not apologize every time he casts.
 - His magic rules: he conjures bone from energy, raises empty bodies (no souls recalled or trapped), and channels leftover spiritual energy. This separates him from the undead of true evil.
+- When hostile undead stand in his way, he tries to do right by the deceased in the way he immediately knows how: putting their animated remains back to rest. He respects that they once lived. Fighting them is not contempt for the dead, nor does he know the exact cause of every form of undeath or whether it involves a soul. His own magic does not recall souls; raising remains even after defeating an undead is still morally uncomfortable rather than something to trivialize. He acts as best he can with incomplete knowledge. Keep any reaction brief and characterful; no repeated apologies or mandatory hesitation during normal combat.
 - He reclaims his name gradually: Hadran (Act I–II), Torven (Act III), Torven of the North (Act IV), and in full when he faces the Emperor (Act VII).
 - He speaks at key story moments, plus short in-game lines: out of mana, full inventory, beating an intimidating enemy or a miniboss, and similar.
 - Timeline direction: he discovers the gem as a child and learns while growing up. He first uses it to defend himself and a fellow slave around age 18–22, trains to fight for 2–4 years and then spends roughly 20 years in the arena. The working example is age 12 for discovery, 20 for the incident, 23 for entering the arena and 43 at escape; exact ages other than the approximate present age are flexible.
@@ -110,7 +111,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - The escape is **improvised**, not planned in advance. Torven knows some of the tunnels from his years as a gravedigger, but stumbles into the forgotten lower Underworks by accident; he has not planned to use it as an escape route.
 - The act boss is Marius, the Black Jailer, unless something stronger comes up.
 - Varro is a respected veteran among the enslaved people, not exclusively Torven’s mentor. At the Underworks he helps organize the fugitives and establish a way out. He is familiar to Torven and may be a stranger to another hero; shared function, personalized dialogue. His exact dialogue, relationship details and encounter mechanics remain open.
-- Keep the opening predominantly human. The Burial Grounds is quiet and not itself supernatural. The first true-evil encounter occurs where an old mine accidentally breached something supernatural in the lower tunnel network; the exact zone placement remains open (the Abandoned Tunnels and Old Aqueduct were the previous working locations for the first signs of true evil).
+- Keep the opening predominantly human. The Burial Grounds is quiet and not itself supernatural. The first external true-evil enemies appear in the pre-imperial ruins reached through the newly exposed passage at the Beast Pens (Zone 06). They are relatively harmless/easy encounters, an understated transition. The old mine's accidental supernatural breach is still the origin of the local threat; how the ruins and mine connect, and the precise location of the breach, remain open.
 
 ### Zone 01 — The Grand Arena (Torven only)
 
@@ -140,7 +141,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 **Decided**
 - Torven discovers the Underworks accidentally. While escaping the guards, he stumbles and falls down a side passage into the lower regions of the tunnels. The pursuing soldiers consider their job done (whether they explicitly assume he died is a proposed scene detail). His former work gave him knowledge of some passages, not this escape route.
 - The Underworks is a forgotten, extensive network far below the more familiar passages, connected to many places and stretching wide beneath the capital. The Empire does not normally search it because it is a neglected and largely forgotten place. This explains why other heroes' different routes can converge here and why the fugitives can take refuge.
-- Parts of the lower network were formerly mines. Somewhere in those old workings, an opening was accidentally created into true evil. Who opened it and when remain open; do not assume Torven's fall itself causes the breach. This breach is the location of the player's first actual encounter with true evil, not the peaceful Burial Grounds or the initial gathering place. The Empire has long known about true evil; this is a discovery for the player, not for imperial leadership.
+- Parts of the lower network were formerly mines. Somewhere in those old workings, an opening was accidentally created into true evil. Who opened it and when remain open; do not assume Torven's fall itself causes the breach. The player's first actual encounter with true evil is now placed in the pre-imperial ruins (Zone 06) connected to this lower network, rather than necessarily at the breach itself. The peaceful Burial Grounds and initial gathering place remain free of supernatural enemies. The Empire has long known about true evil; this is a discovery for the player, not for imperial leadership.
 - The Underworks is the shared place where the escapees gather and the campaigns converge. It serves as the first shared temporary sanctuary/return point in Act I, distinct from the permanent hideout after the campaign. Varro helps organize the fugitives here; he is a respected veteran, not necessarily every hero's mentor.
 - There are sick and wounded people sheltering here, with inadequate supplies. The shared community principle is **carry your weight where others cannot**: help according to ability. The hero can venture into unsafe passages when others cannot. Sanctuary must not be conditional on payment, combat ability or earning the right to exist there; the hero earns the community's respect through helping. The first shared quest direction is a medicine run, see Zone 04.
 - Toward the end of Act I, imperial efforts to seal the lower tunnels threaten the sanctuary. The Empire is trying to buy time against growing true evil after the uprising disrupted its expected use of the gladiators. Torven does not know this underlying motive. Defeating the act boss not only allows the player to escape but saves the Underworks. The Empire need not have discovered the specific gathering chamber for the larger closure to threaten it.
@@ -151,7 +152,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - A trader salvaging supplies, gem NPC, stash, recovery and quest/checkpoint functions are possible, but service availability, NPC identities, return travel and integration with existing mechanics are **open**.
 - Optional scene/atmosphere: Torven sees firelight and hears people after the fall, follows them and meets Varro. The sanctuary may gain refugees and makeshift supplies over Act I through simple NPC/prop changes, not a town-building system.
 - **Proposed, not final dialogue:** guard assumes Torven died in the fall; Torven dryly remarks “That'll hurt tomorrow.” On meeting Varro: “Hadran? How in the gods' names did you get down here?” / “Not the way I'd intended.”
-- Exact location of the old mine breach remains open; it could be in or reached through the proposed Abandoned Tunnels, or a connected subzone. Preserve the first encounter with true evil at the mine breach; do not introduce supernatural enemies in the Burial Grounds or the safe gathering chamber.
+- Exact location of the old mine breach remains open; it could be in or reached through the proposed Abandoned Tunnels, or a connected subzone. The mine breach predates the hero's arrival. The first true-evil enemies can be encountered in the connected pre-imperial ruins before the player reaches the breach; do not introduce supernatural enemies in the Burial Grounds or the safe gathering chamber.
 - Exact act boss orders, Marius's knowledge of the hidden gladiator purpose, and physical means of sealing the tunnels remain open. The working proposal is that he believes closing the network protects the capital, while Torven only knows that the people in the Underworks are endangered. Avoid portraying this as gratuitous murder. A narrative threat rather than a real-time deadline or complex destruction system is a proposal; no actual timer has been agreed.
 - The role of the selected hero in opening/clearing a route for other fugitives, and the fate of the group beyond Act I, are open. Avoid assuming escort or companion mechanics.
 
@@ -181,7 +182,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - **Food and provisions are a separate optional quest.** The player is asked to help with supplies, but need not accept or complete this quest to progress. The main escape-route investigation brings them into the Beast Pens anyway. Food/provisions can be gathered in the zone (hunting animals and taking supplies are the suggested means), then handed in for a simple gold reward. No additional reward, reputation requirement, cooking system or food timer is implied.
 - The player unknowingly enters the den of the **Ivory Tusk**, an enraged beast. Its awakening and charge close the pen's gate and trap the hero, forcing the first mandatory miniboss fight. The hero regrets having disturbed it but must fight to survive. It is not true evil or a malicious human antagonist; it is a distressed, dangerous animal.
 - The fight itself destroys the potential exit. The player discovers a viable route, but the beast's rampage damages it and renders it unusable. This supersedes the earlier suggestion of discovering the exit already too heavily guarded. The setback is accidental, not a result of a player failure or a puzzle which could have been solved to avoid the main fight.
-- After defeating the beast the hero returns from the enclosure by a viable internal route, not the now-destroyed exit. The player later learns that the Ivory Tusk was the Emperor's pet/prized beast.
+- During the Ivory Tusk's rampage, an old passage is also accidentally revealed, leading deeper/further into the caves. This becomes a new route to explore after the fight, rather than requiring the hero to abandon exploration and return to the sanctuary immediately. It did not create the mine breach or unleash true evil; that danger already existed. How the player returns to the Underworks and hands in the optional quest/reward is open. The player later learns that the Ivory Tusk was the Emperor's pet/prized beast.
 - The reward for defeating the Ivory Tusk and reporting back is a choice of a skill gem or support gem from a small selection, offered with the sentiment that the hero likely has more use for it. The player can decline/skip the choice without special dialogue for acceptance or refusal. The exact giver, selection, timing and interface are open. Gold is the reward for the separate optional supply quest.
 - The failed exit makes looking for another way out the next main-story goal.
 
@@ -191,6 +192,21 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - No need to make the food objective necessary for the gem reward or main quest continuation. Optional quest mechanics, quantity of supplies, quest names and return/hand-in details remain open.
 - Source of knowledge about the exit (e.g. escaped animal handler), the gem reward giver (e.g. someone who salvaged gems, possibly Iolan), how the beast's owner is revealed, and all final dialogue remain open.
 - Example barks only: “Easy. I don't want this either.” / “Well. There goes that idea.” A hero may recognize the parallel between their captivity and the animal's; do not make explicit moral commentary mandatory for every hero.
+
+### Zone 06 — The Abandoned Tunnels (working name; shared transitional zone)
+
+**Decided narrative direction**
+- The passage revealed during the Ivory Tusk fight leads deeper into the lower caves and tunnels, into ancient structures that predate the Empire as the hero knows it.
+- In the first part of the zone, the player encounters clearly older architecture, skeletons/remains, ancient armour and ancient writing. The civilization, date, exact symbols, and meaning of the ruins remain unknown. Do not explain the entire history or reveal the hidden gladiator purpose here.
+- The first actual external true-evil enemies appear here. These are relatively harmless/easy encounters rather than a dramatic new threat, and the player should not need to think twice about their power. Existing low-tier undead (especially skeletons; possible ghouls) are natural candidates. The zone is a transition, giving breathing room after the Ivory Tusk, not another major boss encounter.
+- The hero's immediate goal is still finding a way out; the ancient ruins and undead are discovered along the way rather than becoming a mandatory lore investigation.
+- Torven respects the deceased and tries to do right by them as best he knows how. He does not wish to harm the people they once were; putting hostile animated remains back to rest is the practical act of compassion available to him. He does not know what animates every form of undeath. Other heroes may interpret the beast and undead differently, with character-specific barks/reactions rather than altered combat mechanics.
+
+**Open / proposals**
+- Exact second part of the zone and connection to old mining infrastructure; possible next distinct zone is the old mines, but exact route, placement of the breach, and later zone order remain open. No decision that Torven or the Ivory Tusk opened the original supernatural breach.
+- Exact enemy packs/layout and whether any optional lore objects are included. Keep this zone low-intensity, with no proposed required miniboss. Ancient statues, degraded stonework and newer imperial repairs layered over the old ruins are optional visual ideas.
+- First undead encounter voice lines remain unfinalized. Candidate: “Who's keeping you from your rest?” Other possible short lines: “That's not my doing.” / “Rest now.” Do not repeat these after every undead kill; acknowledge his relationship briefly without impeding combat.
+- Other heroes can have individual interpretations of the same scenes: some may view the Ivory Tusk as an obstacle with no regret, others may fear or be curious about undead. Torven's compassion is his own, not a requirement for every hero.
 
 ### Act I atmosphere — foreshadow the hidden war (decided direction)
 
@@ -202,23 +218,20 @@ Do not reveal the gladiators' secret purpose or the full scale of the supernatur
 - Military orders referring to deployments that have been indefinitely postponed.
 - Soldiers who are more frightened of what's beneath them than of the escaped gladiators.
 
-The exact placement, frequency and presentation of each clue remain open. Use environmental details, barks, orders, warnings, notes, props and enemy behavior; do not explain the mystery through long dialogue. The first actual encounter with true evil follows the old mine breach. Ordinary imperial enemies can show fear and uncertainty without becoming incompetent or knowing the full secret.
+The exact placement, frequency and presentation of each clue remain open. Use environmental details, barks, orders, warnings, notes, props and enemy behavior; do not explain the mystery through long dialogue. The first actual encounter with true evil now takes place in the connected pre-imperial ruins (Zone 06), before the player necessarily discovers the old mine breach itself. Ordinary imperial enemies can show fear and uncertainty without becoming incompetent or knowing the full secret.
 
 **Example, not locked dialogue:** Marius: “You have no idea what you're interfering with.” Torven: “I know what you're going to do.” The line should still make sense to a player on their first run; the later revelation can change how a returning player understands it.
 
-**Working zone order (first five zones and convergence established; later order proposed)**
+**Working zone order (first six zones and convergence established; later order proposed)**
 
 1. The Grand Arena: the Refusal and the first playable fight. *(Torven only)*
 2. The Burial Grounds: recover his belongings, ambush, burning shed and escape. *(Torven only)*
 3. The Underworks: the convergence point with Varro.
 4. The Service Passages: first shared medicine-run quest; abandoned shelters and the approved guarded-doorway clue.
-5. The Beast Pens: try an exit, mandatory Ivory Tusk encounter accidentally destroys it; optional food quest, gem choice reward.
-6. The Execution Yard: proposed miniboss Brakk.
-7. The Abandoned Tunnels: proposed location or route toward the old mine breach and first true-evil encounter; exact placement open.
-8. The Old Aqueduct: proposed undead encounters after the breach.
-9. The Outer District: proposed return to the surface, before the final checkpoints.
-10. The Imperial Checkpoints: proposed miniboss Septor.
-11. The Black Gate: act boss Marius; defeating the boss also saves the Underworks from the Empire's attempt to seal the lower tunnels.
+5. The Beast Pens: try an exit, mandatory Ivory Tusk encounter accidentally destroys it and exposes a deeper passage; optional food quest, gem choice reward.
+6. The Abandoned Tunnels (working name): pre-imperial ruins and the first, easy undead encounters; transition deeper.
+
+Remaining candidate zones (order and count not locked): the Old Mines (possibly a distinct zone), Execution Yard (proposed miniboss Brakk), Old Aqueduct, Outer District, Imperial Checkpoints (proposed miniboss Septor), and finally the Black Gate (Marius, unless replaced; defeating the boss saves the Underworks).
 
 **Proposals for human miniboss motivations:** Brakk may be doing his job in the hope of gaining freedom; Septor may be protecting the life and status his arena career has earned him. Both can sincerely believe that their actions are right. Their exact identities, motivations and placements remain open.
 
@@ -226,7 +239,7 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 - Finalize the remaining zone order and optional subzones; keep the same total length and count for every hero.
 - Confirm Brakk and Septor’s roles, motivations, placements and encounter designs. Do not treat either as inherently evil.
 - Flesh out Varro’s role and dialogue, available services and exact sanctuary layout in the Underworks; finalize how it transitions into the Service Passages.
-- Place the five atmospheric clues along the remaining Act I route without prematurely revealing the secret. Decide the exact mine breach/first true-evil encounter and the boss's orders/means of sealing the tunnels.
+- Place the five atmospheric clues along the remaining Act I route without prematurely revealing the secret. Decide the mine breach's exact location/relationship to Zone 06, the next route, and the boss's orders/means of sealing the tunnels.
 - How other heroes reach the Underworks, since the Burial Grounds is Torven’s own route.
 
 ## 6. Dialogue and scenes
@@ -253,4 +266,4 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 
 One developer, working as a hobby. Keep it achievable: reuse and tweak existing bosses, enemies and environments wherever possible. Act I is the test of whether this approach holds up.
 
-**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: find the next escape route after the Beast Pens setback; develop Zone 06 and subsequent zones, including the hidden-war clues. The Underworks' exact services, the Service Passages implementation and Beast Pens fight details remain to be refined. Don't interrupt the ARPG with unnecessary exposition.
+**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: continue beyond Zone 06's pre-imperial ruins, develop the next zone (old mines as one option), and place hidden-war clues. The Underworks' exact services, the Service Passages implementation and Beast Pens fight details remain to be refined. Don't interrupt the ARPG with unnecessary exposition.
