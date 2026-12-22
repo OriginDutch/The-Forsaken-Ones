@@ -36,8 +36,10 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - Act minibosses come back later as map bosses in the endgame.
 - The existing map device (pick a zone type, tier and modifiers; clear 3 zones and a boss) is the endgame.
 - Start with Act I as a test: see if it works before going further.
+- **The hideout comes after the campaign.** It's the player's stable foothold against true evil in the endgame, not a base during the acts.
 
 **Open**
+- With no hideout during the campaign: where does the player store loot, sell, buy and level gems during the acts? (Gold currently buys gem levels, passives and skill slots at hideout NPCs.)
 - How many acts exactly, and the act outline. v0.1 proposes 7; that isn't confirmed.
 - Which existing bosses belong to the Empire and which to true evil. Existing and designed bosses: the Abbot, the Drowned Bishop, the Ossuary Engine and the Mother of Ash. There are also 7 concepts: Mother Thresh, Pale Bloom, Frost Warden, Choirmother, Gullet King, Buried Regent and Cinder Knight. The developer likes reusing and tweaking existing bosses; demoting a zone boss to miniboss is fine.
 - Enemy families for bandits, crystal creatures and constructs.
