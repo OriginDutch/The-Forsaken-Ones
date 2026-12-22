@@ -76,3 +76,12 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Quests per act with rewards from the systems you have; the five hideout NPCs fleshed out (each with a secret); one new NPC per act.
   - Three ways to connect campaign and maps; length versions from 10 acts (7–10 h) down to an act-1 slice.
   - The hero is the player's choice throughout. Eight questions for you at the end.
+- 01:58 **C12: the 7 missing bosses, concepts with art** (`art/foes/bosses4.py`), on the proposals page as "batch 3, night draft". They fit the act layout in the story doc. Each has warnings of at least 0.7 s, a melee window and a drop.
+  - **Mother Thresh** (Farmlands): a giant scarecrow-woman with a scythe; burning furrows; splits into straw dolls, and the real one carries the lantern.
+  - **The Pale Bloom** (Glowcap hollow): a dead giant overgrown with glowing fungus; tendril lines; spore pulse shrinks your light; heals from caps you can break.
+  - **The Frost Warden** (Frozen depths): a hooded ice watcher with a glaive; ice walls make corridors; late in the fight, standing still freezes you.
+  - **The Choirmother** (Flooded temple, its map boss; the Bishop fights there in the campaign): a serpent matriarch with a conch; push waves; rising water, safe pillars.
+  - **The Gullet King** (Drowned jungle): a giant toad; tongue pull; dives and resurfaces; sits winded after each dive.
+  - **The Buried Regent** (Sunken ruins): a mummy king with a golden mask; urns make him take 75% less damage until broken; sand pits with scarabs.
+  - **The Cinder Knight** (Ashen pass): a knight on a burning horse; charges leave fire; below half the horse throws him and keeps fighting on its own.
+  - **Honest look:** Mother Thresh, the Pale Bloom and the Gullet King came out best. The Buried Regent's wrappings and the Cinder Knight's horse are the weakest; I did one fix round, but they'd need another. Screens: `docs/night/c12_*.jpg`.
