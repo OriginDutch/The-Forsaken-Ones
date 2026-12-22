@@ -280,6 +280,7 @@ const tierNow=()=>V.run?.tier||1, powers=n=>[...RARE,...(tierNow()>2?RARE3:[])].
 const NAMES=['Morrow the Unburied','Old Gristle','Vessa Hollowjaw','The Sexton','Brother Maggot','Harrow Underbone'];
 
 /* ---------- skills and support gems. compile() turns a skill plus its supports into one spec; everything in combat reads only that spec ---------- */
+var NOEFF={mark:['fork','chain','volley','burst','heavy','burn','chill','leech','mleech','pull'],cage:['fork','chain','volley','burst'],nova:['fork','chain','volley','pull'],wail:['fork','chain','volley','burst']};
 const SKILL={
   bolt:{name:'Ghostflame bolt',col:'#86f2d6',txt:'Explodes on the first thing it hits.',dmg:14,splash:6,radius:52,every:.36,speed:430,range:330,push:150},
   spear:{name:'Bone spear',col:'#f1e6c8',txt:'Flies fast and goes through 4 enemies in a line.',dmg:23,splash:0,radius:0,every:.52,speed:640,range:370,push:110,pierce:4},
@@ -287,6 +288,10 @@ const SKILL={
   bomb:{name:'Gravebomb',col:'#86f2d6',txt:'Thrown. Hits everything in a wide blast.',sp:1,kind:'lob',cost:26,dmg:50,splash:50,radius:86,every:1,range:300,push:340,flight:.34,big:1},
   spikes:{name:'Bone spikes',col:'#f0dcae',txt:'Spikes burst from the floor in a long line.',sp:1,kind:'line',cost:22,dmg:40,splash:40,radius:38,every:1,range:340,push:170},
   storm:{name:'Soul storm',col:'#6fe0ff',txt:'Stays on the floor for 4 seconds and shreds whatever stands in it.',sp:1,kind:'zone',cost:34,dmg:11,splash:11,radius:82,every:1,range:290,push:0,life:4},
+  mark:{name:'Doom mark',col:'#d0465a',txt:'Curses an area for 6 seconds. Enemies in it take 20% more damage, bosses too, and your auto skill shoots them first.',sp:1,kind:'mark',cost:18,dmg:0,splash:0,radius:90,every:1,range:300,push:0,life:6},
+  cage:{name:'Bone cage',col:'#e8dcc0',txt:'Bone bars burst up around a spot. Enemies inside can\u2019t get out for 3 seconds and take damage while they push against the bars. Rares are only slowed, bosses only take the damage.',sp:1,kind:'cage',cost:30,dmg:8,splash:0,radius:80,every:1,range:300,push:0,life:3},
+  nova:{name:'Plague nova',col:'#9ccf4a',txt:'A ring of rot rolls out from you. It poisons, it doesn\u2019t hit: 4 seconds a stack, up to 5 stacks, so it pays off when you hold your ground in a crowd.',sp:1,kind:'nova',cost:30,dmg:8,splash:0,radius:90,every:1,range:90,push:0,life:4},
+  wail:{name:'Banshee wail',col:'#c9d8ff',txt:'A scream in a wide cone. Everything is shoved back, then normal enemies flee for a moment. Rares and bosses only flinch.',sp:1,kind:'wail',cost:28,dmg:30,splash:0,radius:0,every:1,range:200,push:0,cone:1.5708},
   raise:{name:'Raise dead',col:'#a8f08a',txt:'Up to 3 corpses get up and fight for you for 14 seconds. No corpses around? Then 2 crawl out of the floor.',sp:1,kind:'raise',cost:38,dmg:17,splash:0,radius:0,every:1,range:290,push:60,life:14}
 };
 const pc=v=>Math.round(v*100)+'%', kk=L=>1+.12*(L-1);
@@ -312,7 +317,7 @@ const PRICE={fork:1.3,chain:1.3,echo:1.4,volley:1.5,burst:1.25,heavy:1.15,burn:1
 const ODD={spikes:{fork:v=>`The line splits in two at its end. Each half does ${pc(v)} damage.`,chain:v=>`At its end it turns towards the next enemy, ${v}×.`},storm:{fork:v=>`Leaves two smaller storms behind that do ${pc(v)} damage.`,chain:v=>`Moves on to the next group when it ends, ${v}×.`,volley:v=>`Two extra storms. Each one does ${pc(v)} damage.`},raise:{fork:v=>`One more servant, for ${pc(v)} damage.`,chain:v=>`Servants last ${v*4} seconds longer.`,volley:v=>`Two more servants. Each one does ${pc(v)} damage.`}};
 const isSkill=id=>!!SKILL[id], info=id=>SKILL[id]||SUP[id];
 function compile(id,lvl,sups){const s={...SKILL[id],id,more:1,count:1,fork:0,forkM:0,chain:0,echo:0,burst:0,burn:0,chill:0,leech:0,mleech:0,pull:0,area:1,costM:1};
-  for(const q of sups){SUP[q.id].f(s,SUP[q.id].v(q.l),q.l);s.costM*=PRICE[q.id]||1}
+  for(const q of sups){if(NOEFF[id]?.includes(q.id))continue;SUP[q.id].f(s,SUP[q.id].v(q.l),q.l);s.costM*=PRICE[q.id]||1}
   s.el=sups.find(q=>q.id==='burn'||q.id==='chill')?.id==='burn'?'ash':sups.some(q=>q.id==='chill')?'ice':'thunder';s.heavy=lvl>=10;const G=P.G||{},U=P.U||{};s.area*=1+(G.area||0);if(U.mitts){s.burst+=.2;if(!s.sp)s.more*=.5}if(U.wick&&!s.sp){s.count+=4;s.more*=.65}const m=s.more*1.14**(lvl-1)*(P.dmg+((s.sp?G.spec:G.auto)||0)+(G[s.el]||0));s.dmg*=m;s.splash=s.wideFix?s.dmg*.4:s.splash*m;s.radius*=s.area;if(s.sp)s.cost=Math.max(3,Math.round(SKILL[id].cost*s.every*s.costM*(1+.05*(lvl-1))*P.thrift*(U.rosary?.35:1)));else s.every/=P.cast;return s}
 
 /* ---------- passives, bought with gold ---------- */
@@ -468,7 +473,7 @@ function adopt(v){V=v;try{localStorage.setItem('exile3.save',JSON.stringify(V))}
   cloud.onSnapshot(s=>{if(s.metadata?.fromCache)return;const d=s.exists?s.data():null,first=!cloudOk;cloudOk=true;
     if(d&&d.rev>V.rev){try{adopt(clean(JSON.parse(d.save)))}catch{}}else if(first&&V.rev>(d?.rev||0))push();ready();if(first&&mode==='hide')hideout()},()=>ready())}catch{ready()}})();
 
-const randomGem=(tier,fresh)=>{const own=new Set(V.gems.map(q=>q.id)),all=[...Object.keys(SUP).flatMap(k=>[k,k,k]),...['spear','arc','spikes','storm','raise'].flatMap(k=>[k,k])];let id=all[rnd(all.length)|0];if(fresh&&rnd()<.75){const n=all.filter(k=>!own.has(k)&&!V.run?.gems.some(q=>q.id===k));if(n.length)id=n[rnd(n.length)|0]}return{id,l:clamp(1+Math.floor(rnd()*(tier*.75)),1,8)}};
+const randomGem=(tier,fresh)=>{const own=new Set(V.gems.map(q=>q.id)),all=[...Object.keys(SUP).flatMap(k=>[k,k,k]),...['spear','arc','spikes','storm','raise','mark','cage','nova','wail'].flatMap(k=>[k,k])];let id=all[rnd(all.length)|0];if(fresh&&rnd()<.75){const n=all.filter(k=>!own.has(k)&&!V.run?.gems.some(q=>q.id===k));if(n.length)id=n[rnd(n.length)|0]}return{id,l:clamp(1+Math.floor(rnd()*(tier*.75)),1,8)}};
 function stock(){V.shop=Array.from({length:4},()=>{const q=randomGem(V.top,1);return{...q,c:Math.round(70*1.45**(q.l-1)*(isSkill(q.id)?1.4:1)/5)*5,sold:false}})}
 if(!V.shop.length)stock();
 
@@ -1070,7 +1075,7 @@ function blast(x,y,sp,m,o={}){const R=o.R||sp.radius,big=sp.big&&!o.R;let k=0;
   S.shake=Math.min(big?13:9,S.shake+(big?8*m:1.3)+k*1.1);snd.blast(x,y,big&&m>.7);
   if(k>=3&&S.stopCd<=0){S.stop=big?.07:.04;S.stopCd=.35} }
 function hitMob(m,n,a,push,sp,depth,direct){ if(m.life<=0)return false;if(sp){if(P.U.shroud)n*=1+S.rush*.03;if(P.crit&&rnd()<P.crit){n*=P.critM;bits(5,m.x,m.y-8,'#fff2b8',260,3.5)}}if(m.rare){n*=m.take;push*=m.boss?0:.12}wake(m.pack);m.pack.delay=Math.min(m.pack.delay,.12);
-  m.life-=n;m.flash=.09;m.kx+=Math.cos(a)*push;m.ky+=Math.sin(a)*push;if(direct&&!m.rare&&m.type!=='leaper')m.wind=0; // only a direct hit interrupts a swing
+  if(m.doomT>0)n*=1.2;m.life-=n;m.flash=.09;m.kx+=Math.cos(a)*push;m.ky+=Math.sin(a)*push;if(direct&&!m.rare&&m.type!=='leaper')m.wind=0; // only a direct hit interrupts a swing
   if(sp){if(sp.burn){m.burn=Math.max(m.burnT>0?m.burn:0,n*sp.burn);m.burnT=3;m.burnSp=sp}
     if(sp.chill){m.slow=m.rare?sp.chill*.5:sp.chill;m.chillT=2;if(!m.rare&&rnd()<.08)m.frozen=1}
     if(sp.leech)S.leech=Math.min(4,S.leech+sp.leech);if(sp.mleech)S.mleech=Math.min(4,S.mleech+sp.mleech)}
@@ -1101,11 +1106,11 @@ function sipMana(){const p=S.p;if(mode!=='play'||S.dead||p.mflask<T.flask.sip||p
 function sip(){const p=S.p;if(mode!=='play'||S.dead||p.flask<T.flask.sip||p.heal>0||p.life>=P.life)return;p.flask-=T.flask.sip;p.heal=T.flask.time;snd.flask()} // never touches movement
 function portal(){const p=S.p;if(mode!=='play'||S.dead||p.port>0)return;p.port=3;snd.portal()}
 // where a tap should land: the ghoul with the most others around it. Awake ones first, otherwise a sleeping pack to open on.
-function bestSpot(sp){const p=S.p,hw=W/Z/2,hh=H/Z/2,R=sp.kind==='line'?55:sp.radius*.9;
+function bestSpot(sp){const p=S.p,hw=W/Z/2,hh=H/Z/2,R=sp.kind==='line'||sp.kind==='wail'?55:sp.radius*.9;
   if(sp.kind==='raise'){const c=S.decals.filter(d=>d.body&&!d.big&&Math.hypot(d.x-p.x,d.y-p.y)<sp.range&&los(p.x,p.y,d.x,d.y));let b={x:p.x+p.dx*50,y:p.y+p.dy*50,n:0},bn=0;for(const d of c){const n=c.filter(o=>Math.hypot(o.x-d.x,o.y-d.y)<110).length;if(n>bn){bn=n;b={x:d.x,y:d.y,n}}}return{...b,...reach(b.x,b.y,sp)}}
   const ok=S.mobs.filter(m=>m.life>0&&Math.hypot(m.x-p.x,m.y-p.y)<sp.range&&onScreen(m.x,m.y)&&los(p.x,p.y,m.x,m.y));
   const up=ok.filter(m=>m.pack.awake),l=up.length?up:ok,fl=sp.flight||.15;let b=null,bn=0;
-  if(sp.kind==='line'){for(const m of l){const a=Math.atan2(m.y-p.y,m.x-p.x);let n=0,c=0;for(const o of l){const dx=o.x-p.x,dy=o.y-p.y;if(dx*Math.cos(a)+dy*Math.sin(a)>0&&Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<sp.radius){n+=o.rare?3:1;c++}}if(n>bn){bn=n;b={x:p.x+Math.cos(a)*sp.range,y:p.y+Math.sin(a)*sp.range,n:c}}}return b}
+  if(sp.kind==='line'||sp.kind==='wail'){for(const m of l){const a=Math.atan2(m.y-p.y,m.x-p.x);let n=0,c=0;for(const o of l){const dx=o.x-p.x,dy=o.y-p.y;if(dx*Math.cos(a)+dy*Math.sin(a)>0&&Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<sp.radius){n+=o.rare?3:1;c++}}if(n>bn){bn=n;b={x:p.x+Math.cos(a)*sp.range,y:p.y+Math.sin(a)*sp.range,n:c}}}return b}
   for(const m of l){let n=0,c=0,sx=0,sy=0;for(const o of l)if(Math.hypot(o.x-m.x,o.y-m.y)<R){n+=o.rare?3:1;c++;sx+=o.x+o.vx*fl;sy+=o.y+o.vy*fl}if(n>bn){bn=n;b={x:sx/c,y:sy/c,n:c}}}
   return b&&{...b,...reach(b.x,b.y,sp)}}
 // keep a spot inside range and on this side of walls
@@ -1125,7 +1130,7 @@ const KIND={
 const reachFrom=(x,y,tx,ty)=>los(x,y,tx,ty)&&!blocked(tx,ty,12)?{x:tx,y:ty}:{x,y};
 const can=sp=>P.U.rosary?S.p.life>sp.cost+1:S.p.mana>=sp.cost;
 function cast(i,at){const p=S.p,sp=BS.s[i];if(mode!=='play'||S.dead||!sp||p.lock>0||(P.U.heel&&i===0))return;if(!can(sp)){if(!(p.dry>0)){p.dry=.5;snd.no()}return}
-  const t=at||bestSpot(sp);if(!t)return;if(P.U.rosary){p.life-=sp.cost;bits(5,p.x,p.y,'#a3161f',110)}else p.mana-=sp.cost;p.lock=.28;p.recoil=1;p.aimX=t.x;p.aimY=t.y;p.aimT=.55;p.act=sp.kind==='lob'?'throw':'cast';p.actN=(p.actN|0)+1;if(Math.abs(t.x-p.x)>4)p.face=t.x<p.x?-1:1;KIND[sp.kind](t.x,t.y,1,sp);if(sp.echo)S.echo.push({t:.34,m:sp.echo,x:t.x,y:t.y,sp})}
+  const t=at||bestSpot(sp);if(!t)return;if(P.U.rosary){p.life-=sp.cost;bits(5,p.x,p.y,'#a3161f',110)}else p.mana-=sp.cost;p.lock=.28;p.recoil=1;p.aimX=t.x;p.aimY=t.y;p.aimT=.55;p.act=sp.kind==='lob'?'throw':'cast';p.actN=(p.actN|0)+1;if(Math.abs(t.x-p.x)>4)p.face=t.x<p.x?-1:1;KIND[sp.kind](t.x,t.y,1,sp);if(sp.echo&&sp.kind!=='mark')S.echo.push({t:{cage:1,nova:.5,wail:.6}[sp.kind]||.34,m:sp.echo,x:t.x,y:t.y,sp})}
 // spikes run along the floor and stop at walls. Each line hits an enemy once.
 function crack(x,y,a,sp,m,o){if(S.cracks.length<24)S.cracks.push({x,y,a,sp,m,left:o.len,fork:o.fork|0,chain:o.chain|0,no:o.no||[],t:0})}
 function storm(x,y,sp,m,R,life,fork,chain){if(S.storms.length<16)S.storms.push({x,y,sp,m,R,life,max:life,fork,chain,t:0,spin:rnd(TAU),sd:rnd(999)|0})}
@@ -1247,7 +1252,7 @@ function mobStep(m,dt){ const tn=m.pack.awake&&!m.type.startsWith('archer')&&m.t
     // ghouls fan out to your sides instead of queueing up behind each other
     if(m.type==='ghoul'&&!m.rare&&m.side&&m.see&&d>62&&d<320){const w=m.side*.6*Math.min(1,(d-62)/160);[ux,uy]=[ux-uy*w,uy+ux*w];const l=Math.hypot(ux,uy);ux/=l;uy/=l}
     if(m.air>0){fly(m,dt);return}
-    if(k.delay>0||S.dead)sp=0;
+    if(m.fear>0&&!S.dead){m.fear-=dt;m.wind=0;ux=-ux;uy=-uy}else if(m.flinch>0){m.flinch-=dt;sp=0}else if(k.delay>0||S.dead)sp=0;
     else if(m.type==='archer')sp=aim(m,d,dt,sp);
     else if(m.type==='leaper')sp=pounce(m,d,dt,sp);
     else if(m.rare)sp=m.boss?abbot(m,d,dt,sp):brain(m,d,dt,sp);
@@ -1261,7 +1266,7 @@ function mobStep(m,dt){ const tn=m.pack.awake&&!m.type.startsWith('archer')&&m.t
 
 /* ---------- simulation, fixed 60 steps a second ---------- */
 const grid=new Map(),CELL=52,key=(x,y)=>(x/CELL|0)*1009+(y/CELL|0);
-function step(dt){
+function step(dt){if(!S.haven)newSkills(dt);
   if(P.U.crown){P.life=Math.round(P.life0*Math.max(.4,1-.03*S.pals.length));S.p.life=Math.min(S.p.life,P.life)}
   const p=S.p,pl=T.player,PL=P.life,mv=wish();if(S.rush&&(S.rushT-=dt)<=0)S.rush=0;const sprint=P.move*(1+S.rush*.015);
   S.stopCd-=dt;S.shake*=Math.exp(-9*dt); if(S.stop>0){S.stop-=dt;return}
@@ -1625,6 +1630,11 @@ function drawHero(dt){const p=S.p,X=wx(p.x),Y=wy(p.y),e=el(BS.main);let hand=[X,
 function effects(dt){const p=S.p;
   for(const d of S.decals)if(!d.body){const b=d.i!==A.scorch,s=(d.s||1)*(b?.75:.95);{const wt=BCH&&S.z.fine?S.z.fine.t[Math.floor((d.y)/S.z.fine.FC)*S.z.fine.FN+Math.floor(d.x/S.z.fine.FC)]:3,wa=wt<=1;flat(b?0:1,d.x/U,wy(d.y-8),hash(d.x,d.y)*6,s*(wa?1.4:1),s*(wa?1.4:1),wa?.25:0,b?(wa?BLD(.55,.07,.05):BLD(.42,.03,.026)):[.007,.005,.005],hash(d.y,d.x),.008+hash(d.x)*.004)}}
   if(!S.haven){const ring=(f,on)=>{const sz=f.boss?2.05:f.rare?1.6:1;flat(5,wx(f.x),wy(f.y),GT*(on?1.4:.6),(on?.95:.82)*sz,(on?.95:.82)*sz,0,on?[1.7,1.25,.45]:[1.15,1.05,.85],on?.95:.5)};if(S.focus&&S.focus.life>0)ring(S.focus,1);if(S.cur&&S.cur.life>0&&S.cur!==S.focus)ring(S.cur,0)}
+  if(S.marks)for(const z of S.marks){const X=wx(z.x),Y=wy(z.y),R=z.R/U,f=Math.min(1,z.life*3,(z.max-z.life)*5);flat(5,X,Y,-GT*.7,R*1.05,R*1.05,0,[1.3,.12,.22],.75*f,.024);flat(4,X,Y,GT*.3,R,R,.5,[.55,.02,.08],.35*f,.022);lamp(X,Y,R*1.4,2.4,[1,.15,.2],.8*f)}
+  if(S.cages)for(const c of S.cages){const X=wx(c.x),Y=wy(c.y),R=c.R/U,e=el(c.sp),u=1-c.life/c.max,h=u<.08?u/.08:c.life<.25?c.life/.25:1,n=Math.max(14,Math.round(c.R/5.5));flat(5,X,Y,0,R,R,0,[1.1,1.02,.85],.85*h,.024);flat(4,X,Y,0,R,R,.5,[.25,.22,.18],.35*h,.022);for(let i=0;i<n;i++){const a=i/n*TAU;put3('spike',X+Math.cos(a)*R,Y+Math.sin(a)*R,a*3+c.x,(1.05+hash(i,c.x)*.4)*Math.max(.02,h),{g:[e.c[0],e.c[1],e.c[2],.18],t:[1,.95,.85]})}lamp(X,Y,R*1.2,2.2,[1,.9,.7],.5*h)}
+  if(S.novas)for(const n of S.novas){const u=n.t/.45,R=n.R/U*(.25+.85*u),c=n.sp.el==='ash'?[1.3,.5,.1]:n.sp.el==='ice'?[.6,1,1.3]:[.55,1.25,.2];flat(5,wx(n.x),wy(n.y),0,R,R,0,c,.9*(1-u),.025);for(let i=0;i<10;i++){const a=i/10*TAU+u;puff(wx(n.x)+Math.cos(a)*R,wy(n.y)+Math.sin(a)*R,.25,.5,c,.5*(1-u))}}
+  if(S.wails)for(const w of S.wails){const u=w.t/.4,R=w.R/U*(.3+.8*u);for(let i=0;i<14;i++){const a=-(w.a+(i/13-.5)*2*w.half);puff(wx(w.x)+Math.cos(a)*R,wy(w.y)+Math.sin(a)*R,.5,.55,[.75,.85,1.25],.55*(1-u))}}
+  for(const q of S.mobs){if(q.life<=0)continue;if(q.doomT>0)flat(5,wx(q.x),wy(q.y),GT*2,.55,.55,0,[1.4,.15,.25],.8,.026);if(q.pois&&q.pois.length&&(S.tick+q.id)%5===0)puff(wx(q.x),wy(q.y),.4+q.pois.length*.08,.45,[.5,1.1,.2],.35)}
   for(const s of S.slams)flat(2,s.x/U,-s.y/U-.1,0,s.R/U,s.R/U,1-s.t/s.d,[1.1,.06,.03],1,.03);
   for(const{m,w}of S.charges)if(m.ch&&m.ch.up>0){const l=T.rare.chargeLen/U/2,a=-m.ch.a;flat(3,wx(m.x)+Math.cos(a)*l,wy(m.y)+Math.sin(a)*l,a,l,T.rare.chargeW/U,1-m.ch.up/w,[1.1,.06,.03],1,.03)}
   for(const m of S.mobs){if(m.type==='archer'&&m.wind>0){const on=m.wind<T.archer.lock,l=165/U,a=-m.aim;flat(3,wx(m.x)+Math.cos(a)*l,wy(m.y)+Math.sin(a)*l,a,l,(on?5:2.5)/U,1,[1.2,.10,.05],1,.03)}if(m.type==='leaper'&&m.to&&(m.wind>0||m.air>0))flat(2,m.to[0]/U,wy(m.to[1]),0,T.leaper.R/U,T.leaper.R/U,m.wind>0?.6*(1-m.wind/T.leaper.windup):1-.4*m.air/T.leaper.air,[1.1,.06,.03],1,.03)}
@@ -1931,7 +1941,7 @@ function hideout(t=''){if(!S||S.dead||mode==='over'||mode==='start')toHaven();ov
 const ACT={pick:d=>{pick=pick===+d.u?null:+d.u},tier:d=>{V.map.tier=clamp(V.map.tier+ +d.d,1,V.top)},size:d=>{V.map.size=+d.i},place:d=>{V.map.place=d.k},mod:d=>{const m=V.map.mods,i=m.indexOf(d.k);i<0?m.push(d.k):m.splice(i,1)},
   slot:d=>{const c=SLOT[V.open[d.k]];if(!c||V.gold<c)return;V.gold-=c;V.open[d.k]++;snd.coin();return'Socket opened'},
   put:d=>{const q=gemBy(pick),k=V.sock[d.k];if(!q||where(pick)||isSkill(q.id)||(SUP[q.id].only&&d.k==='main')||k.length>=V.open[d.k]||k.some(u=>gemBy(u).id===q.id))return;k.push(pick);snd.gem()},
-  skslot:()=>{const c=SKSLOT[V.spOpen];if(!c||V.gold<c)return;V.gold-=c;const own=new Set(V.gems.map(q=>q.id)),all=['spikes','storm','raise'],n=all.filter(k=>!own.has(k)),id=(n.length?n:all)[rnd(n.length||3)|0],u=V.next++;V.gems.push({u,id,l:1});V.sp[V.spOpen]=u;V.spOpen++;pick=u;snd.gem();return SKILL[id].name+' is yours'},
+  skslot:()=>{const c=SKSLOT[V.spOpen];if(!c||V.gold<c)return;V.gold-=c;const own=new Set(V.gems.map(q=>q.id)),all=['spikes','storm','raise','mark','cage','nova','wail'],n=all.filter(k=>!own.has(k)),id=(n.length?n:all)[rnd(n.length||all.length)|0],u=V.next++;V.gems.push({u,id,l:1});V.sp[V.spOpen]=u;V.spOpen++;pick=u;snd.gem();return SKILL[id].name+' is yours'},
   use:d=>{const q=gemBy(pick);if(!q||!SKILL[q.id]?.sp||+d.i>=V.spOpen)return;V.sp[+d.i]=pick;snd.gem()},unslot:()=>{V.sp=V.sp.map(u=>u===pick?null:u)},
   out:()=>{for(const k of SETS)V.sock[k]=V.sock[k].filter(u=>u!==pick)},main:()=>{V.main=pick;snd.gem()},
   lvl:()=>{const q=gemBy(pick),c=lvlCost(q);if(q.l>9||V.gold<c)return;V.gold-=c;q.l++;snd.lvl();return info(q.id).name+' is now level '+q.l},
@@ -2184,7 +2194,38 @@ const FILT=[[-1,'Auto'],[0,'All'],[1,'Magic and up'],[2,'Rare and up']];
 function lfLabel(){const b=$('lf');if(b)b.textContent='Loot filter: '+FILT.find(f=>f[0]===V.filter)[1]}
 $('lf').onclick=()=>{const i=FILT.findIndex(f=>f[0]===V.filter);V.filter=FILT[(i+1)%FILT.length][0];store();lfLabel()};lfLabel();
 
-window.exile={toBag,toStash,bagRoom,fixBagOf,gstock,get orbSel(){return orbSel},get stab(){return stab},cpanSync,autoTarget,focusAt,focusScreen,mobScreen:m=>project(wx(m.x),wy(m.y),.45),cycleFocus,kill,hitMob,ghoulAt,servant,spawnBoss,get TMODE(){return TMODE},set TMODE(v){TMODE=v},get bossZ(){return bossZ},taunter,ovOpen,ovClose,ovToggle,openMapPortal,enterPortal,openNpc_:n=>openNpc(n),get ovl(){return ovl},get tab_(){return tab},toHaven,blocked,get mode(){return mode},T,FX,cam,K3,get L3(){return L3},get HERO(){return HERO},get draws(){return{lights:LG.length,puffs:PF.length/12,lines:LN.length/12,flats:FL.length/12}},onScreen,floorAt,project,heroLook,UNIQ,EQ,kindOf,makeItem,grade,score,itName,itemBy,gearSum,modV,TINK,PTS,spoils,rollMods,get HARD(){return HARD},set pickI(v){pickI=v},twins,rules,pad,step_,spots,get using(){return using},get lit(){return lit&&keyOf(lit)},burst,get qual(){return qual},SUP,SKILL,SKSLOT,SETS,get rot(){return rot},get W(){return W},get H(){return H},get V(){return V},set V(v){V=clean(v);build()},get P(){return P},get BS(){return BS},get S(){return S},get mode(){return mode},build,bestSpot,step,draw,field,downhill,dash,cast,compile,size,loc,clean,sip,sipMana,portal,los,solid,openRun,enterZone,goHome,back,hideout,ACT,lvlCost,pasCost,SLOT,PAS,info,isSkill,set pick(v){pick=v},set tab(v){tab=v},drive(v){bot=v}};
+
+/* ---------- new skills: Doom mark, Bone cage, Plague nova, Banshee wail ---------- */
+// supports that mean nothing on a skill do nothing there and add nothing to its price
+const live_=a=>(a||[]).filter(Boolean);
+Object.assign(KIND,{
+  mark:(x,y,m,sp)=>{if(m<1)return;(S.marks||(S.marks=[])).push({x,y,R:sp.radius,life:sp.life*(sp.echo?1.5:1),max:sp.life*(sp.echo?1.5:1),sp});snd.storm()},
+  cage:(x,y,m,sp)=>{const R=sp.radius*(m<1?.7:1),c={x,y,R,life:sp.life,max:sp.life,sp,m,inside:[],t:0};
+    if(sp.pull)for(const q of S.mobs)if(q.life>0&&!q.boss&&!(q.air>0)){const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);if(d<R*1.7&&d>R*.4&&los(x,y,q.x,q.y)){const k=sp.pull*(d-R*.4)/d;q.x+=dx*k*(q.rare?.3:1);q.y+=dy*k*(q.rare?.3:1)}}
+    for(const q of S.mobs)if(q.life>0&&Math.hypot(q.x-x,q.y-y)<R)c.inside.push(q);(S.cages||(S.cages=[])).push(c);S.shake=Math.min(8,S.shake+4);snd.spike()},
+  nova:(x,y,m,sp)=>{const p=S.p,R=sp.radius;(S.novas||(S.novas=[])).push({x:p.x,y:p.y,R,t:0,sp});
+    for(const q of S.mobs)if(q.life>0&&Math.hypot(q.x-p.x,q.y-p.y)<R+q.r*.5&&los(p.x,p.y,q.x,q.y)){const l=q.pois||(q.pois=[]);l.push({dps:sp.dmg*m,t:sp.life,sp});if(l.length>5)l.splice(0,l.length-5);wake(q.pack)}snd.storm()},
+  wail:(x,y,m,sp)=>{const p=S.p,a0=Math.atan2(y-p.y,x-p.x),half=sp.cone/2*Math.min(1.6,sp.area),R=sp.range*(.85+.15*sp.area),fear=sp.more>1.3?.5:.8;(S.wails||(S.wails=[])).push({x:p.x,y:p.y,a:a0,half,R,t:0,sp});
+    for(const q of S.mobs){if(q.life<=0)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>R+q.r*.5||Math.abs(wrapA(Math.atan2(dy,dx)-a0))>half||!los(p.x,p.y,q.x,q.y))continue;const a=Math.atan2(dy,dx),s=sp.pull?-1:1;
+      hitMob(q,sp.dmg*m,a,0,sp,0,true);if(q.life<=0)continue;q.kx+=Math.cos(a)*320*s;q.ky+=Math.sin(a)*320*s;if(q.rare||q.boss){q.flinch=.3;q.wind=0}else if(!sp.pull){q.fear=fear*m}}
+    S.shake=Math.min(8,S.shake+3);snd.nova()}
+});
+function newSkills(dt){
+  if(S.marks){for(const z of S.marks){z.life-=dt;for(const q of S.mobs)if(q.life>0&&Math.hypot(q.x-z.x,(q.y-z.y)*1.1)<z.R+q.r*.4)q.doomT=Math.max(q.doomT||0,1)}S.marks=S.marks.filter(z=>z.life>0)}
+  if(S.cages){for(const c of S.cages){c.life-=dt;c.t-=dt;const tick=c.t<=0;if(tick)c.t+=.5;
+      for(const q of S.mobs){if(q.life<=0)continue;const dx=q.x-c.x,dy=q.y-c.y,d=Math.hypot(dx,dy)||1;
+        if(q.boss){if(tick&&d<c.R)hitMob(q,c.sp.dmg*c.m*.5,0,0,c.sp,0,false);continue}
+        if(!c.inside.includes(q))continue;
+        if(q.rare){if(d<c.R*1.2){q.slow=Math.max(q.slow||0,.5);q.chillT=Math.max(q.chillT||0,.15)}continue}
+        const lim=c.R-Math.min(q.r,16)*.6;if(d>lim){q.x=c.x+dx/d*lim;q.y=c.y+dy/d*lim;q.kx*=.2;q.ky*=.2;q.push_=1}
+        if(tick&&q.push_){q.push_=0;hitMob(q,c.sp.dmg*c.m*.5,Math.atan2(-dy,-dx),0,c.sp,0,false)}}}
+    S.cages=S.cages.filter(c=>c.life>0)}
+  if(S.novas){for(const n of S.novas)n.t+=dt;S.novas=S.novas.filter(n=>n.t<.45)}
+  if(S.wails){for(const w of S.wails)w.t+=dt;S.wails=S.wails.filter(w=>w.t<.4)}
+  for(const q of S.mobs){if(q.life<=0)continue;if(q.doomT>0)q.doomT-=dt;
+    if(q.pois&&q.pois.length){q.pt=(q.pt||0)-dt;let dps=0;for(const s of q.pois){s.t-=dt;dps+=s.dps}q.pois=q.pois.filter(s=>s.t>0);if(q.pt<=0){q.pt+=.5;if(dps>0)hitMob(q,dps*.5,0,0,q.pois[0]?.sp||null,0,false)}}}}
+
+window.exile={NOEFF,KIND,newSkills,compile,SKILL_:SKILL,toBag,toStash,bagRoom,fixBagOf,gstock,get orbSel(){return orbSel},get stab(){return stab},cpanSync,autoTarget,focusAt,focusScreen,mobScreen:m=>project(wx(m.x),wy(m.y),.45),cycleFocus,kill,hitMob,ghoulAt,servant,spawnBoss,get TMODE(){return TMODE},set TMODE(v){TMODE=v},get bossZ(){return bossZ},taunter,ovOpen,ovClose,ovToggle,openMapPortal,enterPortal,openNpc_:n=>openNpc(n),get ovl(){return ovl},get tab_(){return tab},toHaven,blocked,get mode(){return mode},T,FX,cam,K3,get L3(){return L3},get HERO(){return HERO},get draws(){return{lights:LG.length,puffs:PF.length/12,lines:LN.length/12,flats:FL.length/12}},onScreen,floorAt,project,heroLook,UNIQ,EQ,kindOf,makeItem,grade,score,itName,itemBy,gearSum,modV,TINK,PTS,spoils,rollMods,get HARD(){return HARD},set pickI(v){pickI=v},twins,rules,pad,step_,spots,get using(){return using},get lit(){return lit&&keyOf(lit)},burst,get qual(){return qual},SUP,SKILL,SKSLOT,SETS,get rot(){return rot},get W(){return W},get H(){return H},get V(){return V},set V(v){V=clean(v);build()},get P(){return P},get BS(){return BS},get S(){return S},get mode(){return mode},build,bestSpot,step,draw,field,downhill,dash,cast,compile,size,loc,clean,sip,sipMana,portal,los,solid,openRun,enterZone,goHome,back,hideout,ACT,lvlCost,pasCost,SLOT,PAS,info,isSkill,set pick(v){pick=v},set tab(v){tab=v},drive(v){bot=v}};
 }
 </script>
 </body>

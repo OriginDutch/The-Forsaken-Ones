@@ -27,7 +27,7 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Taunt: a minion with `taunt` pulls normal and magic melee enemies within 260 (they walk to it and hit it instead of you); rares and bosses ignore it. Archers and leapers still aim at you, since they have their own aim code. That gets done when the Bone colossus (the first taunter) is built.
   - Projectiles already stop at the first enemy they touch and lobbed skills already fly over, so no change was needed there.
   - **My choices, for you to check:** L3 cycles targets on a controller (the only free button). The targeting setting lives in the pause screen, because there's no settings window yet.
-- 01:25 **A3 (Step 3, items and inventory) built**, test `tests/s9_inventory.js` (55 checks, PC and phone), s6/s7/s8 green. `tools/inventory.py`.
+- 01:05 **A3 (Step 3, items and inventory) built**, test `tests/s9_inventory.js` (55 checks, PC and phone), s6/s7/s8 green. `tools/inventory.py`.
   - The "Gear" tab is now **Inventory**: paper doll, a 12×5 backpack with real item sizes (weapon 1×3, body armour 2×3, helmet/gloves/boots/offhand 2×2, belt 2×1, rings/amulets 1×1), currency, and what you carry but haven't banked yet.
   - Loot you bank lands in the backpack; what doesn't fit goes to the stash (the message says how many). Wearing an item takes it out of the bag, and the old one goes back into the bag.
   - The **stash** is the chest in the hideout (it already stood there), now a door like the NPCs: tabs Items / Gems / Currency, a sort button (by value or by slot), "sell normal and magic". Item details in the hideout get "To the stash" / "To your backpack".
@@ -38,7 +38,7 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Old saves migrate: everything not worn starts in the stash. A broken save (overlapping bag items) gets fixed on load.
   - Painted slot silhouettes are the item icons for now (no item art yet).
   - **For you to check:** the doc said a stash with **4 tabs**; your later decision said items, gems and currency, so I made 3. Selling still works anywhere you can see the item, not only at Odo (unchanged from before).
-- 02:00 **Independent review of A1 + A2** (a separate agent that got only the code, the decisions and the screenshots). 12 points. Fixed:
+- 01:12 **Independent review of A1 + A2** (a separate agent that got only the code, the decisions and the screenshots). 12 points. Fixed:
   - The ring now marks the **current target** (soft white), and your own pick gets a brighter gold ring. It was only on a manual pick, and teal like Ghostflame, so it was hard to see.
   - **Echo** used plain "nearest"; it now follows the targeting mode (Doom, priority, focus, Manual).
   - **Summoned enemies** still spread burning on death and left a corpse that could be raised again (endless chains). Both fixed.
@@ -51,3 +51,10 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - **Not fixed, for A4:** archers and leapers don't honour taunt yet. Your rule says normal and magic enemies, so they should; it needs their shots to be able to hit minions and gets built with the Bone colossus (the first taunter).
   - **Your call (1):** on PC, a left click casts a skill, so clicking an enemy to focus it also casts. Options: Shift+click to focus, middle click to focus, or keep it as is (focus and cast with one click). Manual mode on keyboard has no other way to pick.
   - Noted, not changed: the 57 MB of source PNGs in `art/ui` make the repo heavy (Git LFS would help; your call when you set up hosting).
+- 01:20 **A4 batch 1: four new skills** (no new models needed), `tools/skills.py`, test `tests/s10_skills.js` (21 checks), s6 and s8 green. They drop, sell at Sister Vey and come with new skill slots like the old specials. All rules are from the proposals page.
+  - **Doom mark** (18 mana): a red curse on the ground for 6 s, radius 90. Anything standing in it is marked (lingers 1 s after leaving), takes 20% more damage (bosses too) and is the first auto target. Echo makes it last 50% longer; Wide blast makes it bigger; Haste/Thrift make it cheaper; every other support does nothing and costs nothing.
+  - **Bone cage** (30 mana): a ring of bone bars, radius 80, 3 s. Normal and magic enemies inside can't get out and take 8 a second while pushing against the bars; rares are slowed by half; bosses only take the damage; you walk in and out freely. Undertow drags enemies in first; Echo gives a second, smaller cage 1 s later; Wildfire/Frostbite burn or chill. Fork/Chain/Volley/Corpse burst: no effect, no cost.
+  - **Plague nova** (30 mana): a green ring around you, radius 90, no first hit. Poison 8 a second per stack for 4 s, up to 5 stacks, ticking twice a second. Wide blast makes it bigger with no penalty (watch: if it melts everything, the base goes to 7). Echo: a second ring 0.5 s later.
+  - **Banshee wail** (28 mana): a 90° cone, range 200, 30 damage. Everything is shoved back 40; normal enemies flee for 0.8 s; rares and bosses flinch 0.3 s. Undertow pulls instead (no fear); Heavy hand: more damage, shorter fear; Echo: a second wail 0.6 s later.
+  - **My reading, for you to check:** "Curses an area" for Doom mark I built as a zone that marks whatever stands in it, not a one-time stamp. Plague nova with Wildfire still poisons and also burns; the proposal says "burn instead of poison", so that's a small difference to settle.
+  - Screenshot: `docs/night/a4_skills_batch1.jpg`.
