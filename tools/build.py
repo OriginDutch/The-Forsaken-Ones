@@ -12,6 +12,7 @@ e=e.replace('/*PAL*/',json.dumps([ns['PAL'][n] for n in ns['NAMES']]))
 i=s.index('function draw(now){');j=s.index("const mc=$('map').getContext('2d');"); s=s[:i]+e+s[j:]
 b=lambda f:'data:image/webp;base64,'+base64.b64encode(open(R_+'assets/textures/'+f,'rb').read()).decode()
 m={os.path.basename(f)[:-5]:json.load(open(f)) for f in sorted(glob.glob(R_+'assets/models/*.json')) if not os.path.basename(f).startswith('_')}
+if _os.environ.get('EXP'): m.update({os.path.basename(f)[:-5]:json.load(open(f)) for f in sorted(glob.glob(R_+'art/exp_models/*.json'))})
 info={};f=R_+'assets/crypt_info.json'
 if os.path.exists(f):
     for n,q in json.load(open(f)).items():
@@ -59,7 +60,7 @@ s=s[:i]+"""      // a sleeping pack strolls somewhere near home, stops, looks ar
       m.breath=(m.breath||0)+dt;if(k.wait>0)return;const gx=m.hx+k.ox-m.x,gy=m.hy+k.oy-m.y,gd=Math.hypot(gx,gy);if(gd<8)return;const v=Math.min(34,gd*3)*(.85+.3*((m.id*.37)%1)),vx=gx/gd*v,vy=gy/gd*v;m.vx=vx;m.vy=vy;move(m,vx*dt,vy*dt,12);turn(m,vx,dt);m.walk+=v*dt*.07;return}"""+s[j:]
 import sys;sys.path.insert(0,R_);import sndpatch;beachpatch.game(r);sndpatch.apply(r,None,None);iconpatch.game(r);import uipatch;uipatch.game(r);import uiart;uiart.game(r,uiart.assets());import systems;systems.game(r);import inventory;inventory.game(r);import skills;skills.game(r);skills.game2(r);import polish;polish.game(r);
 if _os.environ.get('EXP'):
-    import bigzone;bigzone.game(r);import interact;interact.game(r)
+    import bigzone;bigzone.game(r);import interact;interact.game(r);import riggedfoe;riggedfoe.game(r)
 k=s.rindex('<script>');s=s[:k]+sndpatch.bank()+s[k:]
 _os.makedirs(R_+'dist',exist_ok=True);open(R_+('dist/exp.html' if _os.environ.get('EXP') else 'dist/index.html'),'w').write(s); js=re.findall(r'<script>(.*?)</script>',s,re.S)[-1]; open('/tmp/p3.js','w').write(js); print(len(s)//1024,'KB'); print(subprocess.run(['node','--check','/tmp/p3.js'],capture_output=True,text=True).stderr[:900] or 'syntax ok')
 fn=re.findall(r'^\s*(?:async )?function (\w+)',js,re.M); print('double functions',sorted({f for f in fn if fn.count(f)>1}))
