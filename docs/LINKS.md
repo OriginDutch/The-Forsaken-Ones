@@ -8,3 +8,4 @@ These are private claude.ai pages; they open for the owner only unless shared.
 - Test copy of the game ("Cursed isle preview"): https://claude.ai/artifact/Ngt45j9LHAke4swcvc6r8g
 - Main game ("Untitled exile game 3D"): https://claude.ai/artifact/WG4pQJazmrvGN3JbVEQswq
 - Story options (draft, for Marcel to pick): https://claude.ai/artifact/VS9oZvXoYofoJxueg1h2gK
+- Proposals for discussion (draft): https://claude.ai/artifact/4dRtz9JBXyeRwTmt3b6fBQ
