@@ -34,9 +34,10 @@ const ok=(c,m,v='')=>console.log((c?'ok  ':'FAIL')+' '+m+' '+v);
  ok(r.maxFiveStacks,'Plague nova: stacks cap at 5');ok(r.noFirstHit,'Plague nova: no first hit');ok(r.ticks,'Plague nova: 5 stacks do 40 a second (2 s)',r.dealt);ok(r.expires,'Plague nova: stacks run out after 4 s');
  // Banshee wail
  r=await p.evaluate(()=>{const E=exile;run0(3);E.T.player.grace=1e9;const S=E.S,k=toPack(k=>!k.rare&&k.mobs.length>=2,60),o={},a=k.mobs[0],bh=k.mobs[1];
-   a.x=S.p.x+100;a.y=S.p.y;bh.x=S.p.x-100;bh.y=S.p.y;a.life=a.max=bh.life=bh.max=1e5;const sp=E.compile('wail',1,[]);E.KIND.wail(S.p.x+150,S.p.y,1,sp);
-   o.frontHit=a.life<1e5&&a.fear>0&&a.kx>100;o.behindSafe=bh.life===1e5&&!(bh.fear>0);
-   const ax=a.x;for(let i=0;i<30;i++)E.step(1/60);o.runsAway=a.x>ax+15;return o});
+   let ang=0;for(let i=0;i<16;i++){const t=i/16*6.283,x=S.p.x+Math.cos(t)*100,y=S.p.y+Math.sin(t)*100,x2=S.p.x-Math.cos(t)*100,y2=S.p.y-Math.sin(t)*100;if(E.los(S.p.x,S.p.y,x,y)&&!E.solid(x,y+12)&&!E.solid(x,y+40)&&E.los(S.p.x,S.p.y,x2,y2)){ang=t;break}}window.__ang=ang;
+   a.x=S.p.x+Math.cos(ang)*100;a.y=S.p.y+Math.sin(ang)*100;bh.x=S.p.x-Math.cos(ang)*100;bh.y=S.p.y-Math.sin(ang)*100;a.life=a.max=bh.life=bh.max=1e5;const sp=E.compile('wail',1,[]);E.KIND.wail(S.p.x+Math.cos(ang)*150,S.p.y+Math.sin(ang)*150,1,sp);
+   o.frontHit=a.life<1e5&&a.fear>0&&(a.kx*Math.cos(ang)+a.ky*Math.sin(ang))>100;o.behindSafe=bh.life===1e5&&!(bh.fear>0);
+   const d0=Math.hypot(a.x-S.p.x,a.y-S.p.y);for(let i=0;i<30;i++)E.step(1/60);o.runsAway=Math.hypot(a.x-S.p.x,a.y-S.p.y)>d0+15;return o});
  for(const k in r)ok(r[k],'Banshee wail: '+k);
  // everything at once, for a while
  r=await p.evaluate(()=>{const E=exile;run0(3);E.T.player.grace=1e9;const S=E.S;toPack(k=>!k.rare,120);for(const id of['mark','cage','nova','wail']){const sp=E.compile(id,1,[{id:'echo',l:1}]);const m=S.mobs.find(q=>q.life>0);E.KIND[id](m.x,m.y,1,sp)}for(let i=0;i<300;i++){E.step(1/60);if(i%10==0)E.draw(TT+=170)}return true});
