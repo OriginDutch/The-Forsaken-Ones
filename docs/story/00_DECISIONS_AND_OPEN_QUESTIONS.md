@@ -1,6 +1,6 @@
 # The Forsaken Ones: decisions so far and open questions
 
-Status as of 23 December 2026, updated after the Underworks, hidden gladiator purpose and first shared medicine-run quest progression discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
+Status as of 23 December 2026, updated after the shared medicine-run quest and Beast Pens escape-route discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
 
 Earlier documents this builds on, and replaces where they differ:
 - Campaign Design Document v0.1
@@ -174,6 +174,24 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - Possible Torven barks (not finalized): avoiding camp, “No reason to stir up that lot”; finding the empty shelter, “Can't go back with nothing”; finding the medicine, “Hope that's enough”; early retrieval, “This should save me a trip.” Return dialogue may briefly acknowledge that the amount is sufficient, without unnecessary celebration.
 - Emotional contrast: Torven was once applauded for taking lives; here a handful of people appreciate him for helping preserve them. His own people need not all be his literal northern kin; they are his fellow fugitives, and the same quest applies to other heroes. Keep the hero's decision to help character-driven. Final dialogue, exact quest NPCs, any extra reward and implementation remain open.
 
+### Zone 05 — The Beast Pens (shared campaign)
+
+**Decided narrative and gameplay direction**
+- The fugitives cannot remain indefinitely in the Underworks because the danger is increasing. There are rumours/promises of rebel encampments beyond the capital, and the main story objective is to find safe passage out to reach them. The Beast Pens are believed to contain an exit from the tunnels (an access route used to bring animals in from outside is the working explanation).
+- **Food and provisions are a separate optional quest.** The player is asked to help with supplies, but need not accept or complete this quest to progress. The main escape-route investigation brings them into the Beast Pens anyway. Food/provisions can be gathered in the zone (hunting animals and taking supplies are the suggested means), then handed in for a simple gold reward. No additional reward, reputation requirement, cooking system or food timer is implied.
+- The player unknowingly enters the den of the **Ivory Tusk**, an enraged beast. Its awakening and charge close the pen's gate and trap the hero, forcing the first mandatory miniboss fight. The hero regrets having disturbed it but must fight to survive. It is not true evil or a malicious human antagonist; it is a distressed, dangerous animal.
+- The fight itself destroys the potential exit. The player discovers a viable route, but the beast's rampage damages it and renders it unusable. This supersedes the earlier suggestion of discovering the exit already too heavily guarded. The setback is accidental, not a result of a player failure or a puzzle which could have been solved to avoid the main fight.
+- After defeating the beast the hero returns from the enclosure by a viable internal route, not the now-destroyed exit. The player later learns that the Ivory Tusk was the Emperor's pet/prized beast.
+- The reward for defeating the Ivory Tusk and reporting back is a choice of a skill gem or support gem from a small selection, offered with the sentiment that the hero likely has more use for it. The player can decline/skip the choice without special dialogue for acceptance or refusal. The exact giver, selection, timing and interface are open. Gold is the reward for the separate optional supply quest.
+- The failed exit makes looking for another way out the next main-story goal.
+
+**Working direction / open**
+- The arena/beast holding areas may include escaped beasts, handlers, imperial soldiers, cages and provision stores. Beast combat is ordinary animal combat, not supernatural corruption. The Ivory Tusk being a great pale boar with charges and tusk sweeps is the earlier proposed design; precise model and mechanics remain open.
+- Suggested staging: the potential exit is visible across the beast enclosure; Ivory Tusk's charge drops the entrance gate. During a scripted fight beat another charge damages a weakened support and the exit collapses. The player can return through the original or a smaller handler's passage after victory. No required dynamic destruction or alternate quest states. Exact staging, layout and combat timing remain open.
+- No need to make the food objective necessary for the gem reward or main quest continuation. Optional quest mechanics, quantity of supplies, quest names and return/hand-in details remain open.
+- Source of knowledge about the exit (e.g. escaped animal handler), the gem reward giver (e.g. someone who salvaged gems, possibly Iolan), how the beast's owner is revealed, and all final dialogue remain open.
+- Example barks only: “Easy. I don't want this either.” / “Well. There goes that idea.” A hero may recognize the parallel between their captivity and the animal's; do not make explicit moral commentary mandatory for every hero.
+
 ### Act I atmosphere — foreshadow the hidden war (decided direction)
 
 Do not reveal the gladiators' secret purpose or the full scale of the supernatural danger in Act I. Let the player encounter evidence of an organized response that does not make sense until later. These **five atmospheric clues are specifically approved and must be retained for later zone-by-zone writing**:
@@ -188,13 +206,13 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 
 **Example, not locked dialogue:** Marius: “You have no idea what you're interfering with.” Torven: “I know what you're going to do.” The line should still make sense to a player on their first run; the later revelation can change how a returning player understands it.
 
-**Working zone order (first two zones and convergence decided; later order proposed)**
+**Working zone order (first five zones and convergence established; later order proposed)**
 
 1. The Grand Arena: the Refusal and the first playable fight. *(Torven only)*
 2. The Burial Grounds: recover his belongings, ambush, burning shed and escape. *(Torven only)*
 3. The Underworks: the convergence point with Varro.
 4. The Service Passages: first shared medicine-run quest; abandoned shelters and the approved guarded-doorway clue.
-5. The Beast Pens: proposed miniboss the Ivory Tusk.
+5. The Beast Pens: try an exit, mandatory Ivory Tusk encounter accidentally destroys it; optional food quest, gem choice reward.
 6. The Execution Yard: proposed miniboss Brakk.
 7. The Abandoned Tunnels: proposed location or route toward the old mine breach and first true-evil encounter; exact placement open.
 8. The Old Aqueduct: proposed undead encounters after the breach.
@@ -235,4 +253,4 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 
 One developer, working as a hobby. Keep it achievable: reuse and tweak existing bosses, enemies and environments wherever possible. Act I is the test of whether this approach holds up.
 
-**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: flesh out the Underworks (first shared sanctuary), the Service Passages medicine run and subsequent zones, including the hidden-war clues. Don't interrupt the ARPG with unnecessary exposition.
+**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: find the next escape route after the Beast Pens setback; develop Zone 06 and subsequent zones, including the hidden-war clues. The Underworks' exact services, the Service Passages implementation and Beast Pens fight details remain to be refined. Don't interrupt the ARPG with unnecessary exposition.
