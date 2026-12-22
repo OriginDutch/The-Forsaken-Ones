@@ -30,7 +30,7 @@ body.pad #hide.ov #padhint{display:block;font-size:13px}
 .land #hide.ov header{padding:6px 10px 2px!important}.land #hide.ov h2{font-size:21px!important}
 .land #hide.ov #tabs{grid-column:auto!important;grid-row:auto!important;display:grid!important;border-right:0!important;border-bottom:2px solid #3a2e2b!important}
 .land #hide.ov.side-l #tabs{display:none!important}
-.land #hide.ov #tabs button{min-height:40px!important;border:0!important}
+.land #hide.ov #tabs button{min-height:44px!important;border:0!important}
 .land #hide.ov footer{padding:6px 10px 8px!important}
 .touch:not(.land) #hide.ov{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto;height:74%;border-radius:14px 14px 0 0;border-bottom:0}
 .touch:not(.land) #hide.ov header::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#4a3d3a}

@@ -58,7 +58,7 @@ body.pad #hide.ov #padhint{display:block;font-size:13px}
 .land #hide.ov header{padding:6px 10px 2px!important}.land #hide.ov h2{font-size:21px!important}
 .land #hide.ov #tabs{grid-column:auto!important;grid-row:auto!important;display:grid!important;border-right:0!important;border-bottom:2px solid #3a2e2b!important}
 .land #hide.ov.side-l #tabs{display:none!important}
-.land #hide.ov #tabs button{min-height:40px!important;border:0!important}
+.land #hide.ov #tabs button{min-height:44px!important;border:0!important}
 .land #hide.ov footer{padding:6px 10px 8px!important}
 .touch:not(.land) #hide.ov{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto;height:74%;border-radius:14px 14px 0 0;border-bottom:0}
 .touch:not(.land) #hide.ov header::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#4a3d3a}
@@ -2044,17 +2044,18 @@ function step_(all,from,dir){const[x,y]=centre(from),v={up:[0,-1],down:[0,1],lef
   const far=best(all.filter(b=>part(b)!==home));if(!far)return null;
   // coming into a scrolled list: start at what is on screen
   const list=part(far);if(list.id!=='tab')return far;const r=list.getBoundingClientRect(),seen=all.filter(b=>{if(part(b)!==list)return false;const q=b.getBoundingClientRect();return q.x>=r.x-2&&q.y>=r.y-2&&q.right<=r.right+2&&q.bottom<=r.bottom+2});return best(seen)||far}
-function menuPad(now,hit,down,L,A_){const p=panel();if(!p)return;const all=spots(p);if(!all.length)return;
+function menuPad(now,hit,down,L,A_){const p=panel();if(!p)return;const all=p.id==='hide'&&!CP.hidden?[...spots(p),...spots(CP)]:spots(p);if(!all.length)return;
   if(lit&&!all.includes(lit)){const at=pad.at;lit.classList.remove('lit');lit=null;light(all.find(b=>keyOf(b)===litKey)||(at&&all.slice().sort((a,b)=>Math.hypot(centre(a)[0]-at[0],centre(a)[1]-at[1])-Math.hypot(centre(b)[0]-at[0],centre(b)[1]-at[1]))[0])||all[0])}
   if(!lit||litPanel!==p.id){litPanel=p.id;light(p.querySelector('#enter,#resume,#again,#go')||all[0])}
   pad.at=centre(lit);
   const dir=down[12]||(L&&L[1]<-.6)?'up':down[13]||(L&&L[1]>.6)?'down':down[14]||(L&&L[0]<-.6)?'left':down[15]||(L&&L[0]>.6)?'right':'';
   if(dir&&(dir!==pad.dir||now>pad.next)){pad.next=now+(dir!==pad.dir?340:120);const b=step_(all,lit,dir);if(b)light(b)}
   pad.dir=dir;if(A_&&p.id==='hide'){const e=!$('sheet').hidden?$('sheet'):$('tab');e.scrollTop+=A_[1]*13}
+  if(p.id==='hide'&&(hit(4)||hit(5))){const sw=[...$('tab').querySelectorAll('[data-do="stab"],[data-do="pinv"]')];if(sw.length>1){const i=Math.max(0,sw.findIndex(b=>b.getAttribute('aria-pressed')==='true')),b=sw[(i+(hit(5)?1:sw.length-1))%sw.length];b.click();light($('tab').querySelector(`[data-do="${b.dataset.do}"][aria-pressed="true"]`)||b);return}}
   if(p.id==='hide'){const T_=[...$('tabs').children].filter(b=>b.offsetWidth),i=T_.findIndex(b=>b.dataset.t===tab),n=T_.length;if(n>1&&(hit(4)||hit(5))){const b=T_[(i+(hit(5)?1:n-1))%n];b.click();light(b);return}if(hit(9)&&$('enter').offsetWidth)return $('enter').click()}
   if(hit(9)&&p.id==='paused')return $('resume').click();
-  if(hit(1)){if(p.id==='hide'&&(tab==='gems'&&pick||tab==='gear'&&pickI)){const k=tab==='gear'?pickI:pick;pick=pickI=null;hideout();light(spots(p).find(b=>b.dataset.u===String(k)))}else if(p.id==='paused')$('resume').click();else if(p.id==='hide')ovClose();return}
-  if(hit(0)){const b=lit,open=b.dataset.do==='pick'||b.dataset.do==='ipick';b.click();if(open&&!$('sheet').hidden)light($('sheet').querySelector('button:not([disabled])')||lit)}}
+  if(hit(1)){if(p.id==='hide'&&orbSel){orbSel=null;hideout();return}if(p.id==='hide'&&(pick||pickI)){const k=pickI||pick;pick=pickI=null;hideout();light([...spots(p),...(CP.hidden?[]:spots(CP))].find(b=>b.dataset.u===String(k)))}else if(p.id==='paused')$('resume').click();else if(p.id==='hide')ovClose();return}
+  if(hit(0)){const b=lit,open=b.dataset.do==='pick'||b.dataset.do==='ipick';b.click();if(open&&b.closest('#cpan')&&!$('sheet').hidden){light($('sheet').querySelector('button:not([disabled])')||lit);return}if(open&&!$('sheet').hidden)light($('sheet').querySelector('button:not([disabled])')||lit)}}
 for(const id in HINT.keys)$(id).dataset.k=HINT[using][id]||'';
 /* ---------- mouse: aims the skills on a computer ---------- */
 let mouse=null;
