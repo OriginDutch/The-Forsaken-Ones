@@ -175,19 +175,22 @@ if KEY=='gullet_king':   # Drowned jungle: a giant toad squatting in the mud, cr
 # =====================================================================================================
 if KEY=='buried_regent':   # Sunken ruins: a mummified king rising from the sand, a golden mask, four urns that guard him
     H=4.0; KEYC=(1,.86,.6); WARMC=(1,.65,.3); COLDC=(.45,.6,.95)
-    mound((0,.1,0),1.8,.55,SAND,seed=9)
-    for p in((-1.6,.9,0),(1.5,1.1,0)): limb('Broken pillar',p,(p[0],p[1],1.4+q.random()),.28,.26,STONE,12); bx('Capital',(p[0],p[1],0),(.38,.38,.08),STONE)
+    mound((0,.1,0),2.4,.5,SAND,seed=9); mound((0,.05,.3),1.05,.85,SAND,seed=10)   # round two: he rises out of a dune, not off a pedestal
+    for k in range(7): a=q.uniform(0,math.tau); d=q.uniform(1.0,2.0); rock('Sand stone',(math.cos(a)*d,math.sin(a)*d,.05),(q.uniform(.12,.25),q.uniform(.1,.2),.1),STONE,seed=30+k,cuts=3)
+    for p in((-1.9,1.0,0),(1.8,1.2,0)): limb('Broken pillar',p,(p[0],p[1],1.6+q.random()),.28,.26,STONE,12); bx('Capital',(p[0],p[1],.3),(.38,.38,.08),STONE)
     # canopic urns on the four corners: break them and his ward falls
-    for k,(x,y) in enumerate(((-1.3,-1.1),(1.3,-1.1),(-1.4,.6),(1.4,.4))):
-        lathe('Urn','R',(x,y,.0),(x,y,.7),[(0,.15),(.3,.24),(.7,.2),(.85,.12),(1,.13)],STONE,12)
-        lb('Urn lid',(x,y,.78),(.14,.14,.1),BRASS,seg=10,rings=6); lb('Urn glow',(x,y,.6),(.16,.16,.04),GHOST,seg=10,rings=4)
-    # the body rising out of the sand: wrapped torso, wrapped arms, a broad collar of gold
-    lathe('Torso','R',(0,0,.4),(0,0,2.5),[(0,.62),(.3,.55),(.6,.5),(.85,.58),(1,.4)],CLOTH,16)
-    for i in range(9):
-        z=.6+i*.2; a0=q.uniform(0,math.tau); tl=q.uniform(-.12,.12); r=.6-.04*math.sin(i)
-        pts=[(math.cos(a0+k/14*math.tau)*r,math.sin(a0+k/14*math.tau)*r,z+tl*math.sin(a0+k/14*math.tau)) for k in range(14)]
-        tb('Wrap',pts,.045,CLOTH,cyc=True)
-    for i in range(7): rg('Loose wrap',(q.uniform(-.4,.4),-.52,q.uniform(.8,2.1)),.12,q.uniform(.3,.6),CLOTH,110+i,(R(10),0,q.uniform(-.4,.4)),2,4,.2)
+    for k,(x,y) in enumerate(((-1.5,-1.3),(1.5,-1.3),(-1.7,.5),(1.7,.3))):
+        z0=.25 if abs(x)<1.6 else .15
+        lathe('Urn','R',(x,y,z0),(x,y,z0+.7),[(0,.15),(.3,.24),(.7,.2),(.85,.12),(1,.13)],STONE,12)
+        lb('Urn lid',(x,y,z0+.78),(.14,.14,.1),BRASS,seg=10,rings=6); lb('Urn glow',(x,y,z0+.6),(.16,.16,.04),GHOST,seg=10,rings=4)
+    # the body rising out of the sand, leaning forward: chest, shoulders, bandages crossing on the slant (not rings)
+    lathe('Torso','R',(0,.1,.6),(0,-.1,2.5),[(0,.5),(.35,.48),(.65,.52),(.85,.6),(1,.42)],CLOTH,16)
+    for i in range(16):
+        z=1.05+i*.09; a0=q.uniform(-1.2,1.2); r=.6
+        span=q.uniform(1.6,2.6); tl=q.uniform(.18,.32)*(1 if i%2 else -1)
+        pts=[(math.sin(a0+t*span)*r,-math.cos(a0+t*span)*r-.02*(z-1),z+tl*(t-.5)) for t in [k/8 for k in range(9)]]
+        tb('Bandage',pts,.032+.01*(i%3==0),PLASTER if i%3 else CLOTH)
+    for i in range(6): rg('Loose wrap',(q.uniform(-.4,.4),-.5,q.uniform(1.1,2.1)),.1,q.uniform(.4,.8),PLASTER,110+i,(R(10),0,q.uniform(-.4,.4)),2,4,.25)
     lathe('Collar','R',(0,0,2.35),(0,0,2.55),[(0,.75),(1,.5)],BRASS,20)
     for k in range(16): a=k/16*math.tau; bx('Collar bead',(math.cos(a)*.66,math.sin(a)*.66,2.4),(.05,.05,.06),OBSIDIAN,(0,0,a),.01)
     for x in(-1,1):
@@ -198,10 +201,16 @@ if KEY=='buried_regent':   # Sunken ruins: a mummified king rising from the sand
     lb('Scarab',(.75,-.78,2.65),(.11,.14,.08),CRYSTAL,seg=10,rings=6)
     # the head: a tall headdress and a golden mask, eyes burning under it
     hc=V((0,-.05,2.95)); lb('Head',tuple(hc),(.3,.32,.36),CLOTH)
-    prism('Mask',[(-.34,.26),(.34,.26),(.3,-.14),(.13,-.46),(-.13,-.46),(-.3,-.14)],.05,BRASS,(1,0,0),(0,0,1),tuple(hc+V((0,-.33,0))))
-    for x in(-1,1): lb('Mask eye',tuple(hc+V((.1*x,-.34,.07))),(.06,.02,.03),GHOST,seg=8,rings=5)
-    lathe('Headdress','R',tuple(hc+V((0,.05,.2))),tuple(hc+V((0,.1,1.05))),[(0,.34),(.4,.3),(.8,.22),(1,.08)],BRASS,14)
-    for x in(-1,1): prism('Lappet',[(0,0),(.18,0),(.2,-.75),(-.02,-.75)],.025,BRASS,(1*x,0,0),(0,0,1),tuple(hc+V((.3*x,-.05,.15))))
+    prism('Mask',[(-.34,.3),(.34,.3),(.32,-.16),(.14,-.52),(-.14,-.52),(-.32,-.16)],.06,BRASS,(1,0,0),(0,0,1),tuple(hc+V((0,-.42,0))))
+    for x in(-1,1): lb('Mask eye',tuple(hc+V((.11*x,-.47,.07))),(.06,.02,.03),GHOST,seg=8,rings=5)
+    # the striped nemes: a cap over the crown and two broad flaps falling beside the mask onto the chest
+    lb('Nemes cap',tuple(hc+V((0,.08,.12))),(.4,.42,.36),BRASS)
+    for i in range(5): lathe('Nemes stripe','R',tuple(hc+V((0,.08,-.08+.09*i))),tuple(hc+V((0,.08,-.05+.09*i))),[(0,.405-.02*i),(1,.40-.02*i)],OBSIDIAN,18)
+    for x in(-1,1):
+        for i in range(6):
+            cm=BRASS if i%2==0 else OBSIDIAN
+            prism('Nemes flap',[(-.16,-.13*i),(.16,-.13*i),(.18+.02*i,-.13*(i+1)),(-.14-.02*i,-.13*(i+1))],.04,cm,(1,0,0),(0,0,1),tuple(hc+V((.36*x,-.12,-.05))))
+    lb('Uraeus',tuple(hc+V((0,-.42,.38))),(.05,.06,.12),BRASS,seg=8,rings=5)
     lb('Brow stone',tuple(hc+V((0,-.33,.25))),(.07,.04,.07),CRYSTAL,seg=10,rings=6)
     os.environ.setdefault('Q','.85')
     G=[(tuple(hc+V((0,-.5,.07))),6,(1,.75,.3)),((-1.3,-1.1,.7),3,(1,.7,.3)),((1.3,-1.1,.7),3,(1,.7,.3))]
@@ -213,27 +222,31 @@ if KEY=='cinder_knight':   # Ashen pass: a knight on a burning horse, a greatswo
     rock('Ash ground',(0,0,-.05),(1.8,1.4,.12),OBSIDIAN,seed=12,cuts=5)
     for i in range(10): a=q.uniform(0,math.tau); d=q.uniform(.6,1.6); lb('Ember crack',(math.cos(a)*d,math.sin(a)*d,.04),(q.uniform(.1,.25),.03,.01),LAVA,(0,0,a),10,3)
     # the horse: black and cracked, fire in the cracks, rearing a little
-    lb('Barrel',(0,.25,1.45),(.55,1.05,.6),OBSIDIAN,(R(-6),0,0))
-    lb('Chest',(0,-.65,1.65),(.55,.5,.58),OBSIDIAN); lb('Rump',(0,1.1,1.5),(.58,.52,.55),OBSIDIAN)
-    for (x,y,top) in((-1,-.6,1.4),(1,-.6,1.4),(-1,1.05,1.3),(1,1.05,1.3)):
-        kn=(.3*x,y-.05,.75); limb('Horse leg',(.3*x,y,top),kn,.22,.13,OBSIDIAN,10); lb('Horse knee',kn,(.12,.12,.13),OBSIDIAN,seg=10,rings=6); limb('Horse shin',kn,(.3*x,y-.05,.14),.11,.09,OBSIDIAN,8)
-        for i in range(4): cone('Fetlock fire',(.3*x,y-.05,.25),(.3*x+q.uniform(-.1,.1),y+.15,.05+q.uniform(0,.1)),.04,FLAME,5)
-        lathe('Hoof','R',(.3*x,y-.05,.0),(.3*x,y-.05,.15),[(0,.13),(1,.1)],IRON,8)
-    for i in range(14): a=q.uniform(0,math.tau); tb('Lava vein',[(math.cos(a)*.38,.25+q.uniform(-.8,.8),1.35+math.sin(a)*.42),(math.cos(a+.3)*.4,.25+q.uniform(-.8,.8),1.35+math.sin(a+.3)*.44)],.015,LAVA)
-    limb('Horse neck',(0,-.85,1.9),(0,-1.25,2.6),.32,.2,OBSIDIAN,10)
-    lb('Horse head',(0,-1.45,2.55),(.2,.42,.22),OBSIDIAN,(R(35),0,0)); limb('Horse muzzle',(0,-1.6,2.42),(0,-1.85,2.15),.15,.11,OBSIDIAN,8)
+    # round two: one heavy body from chest to rump, legs with real joints (the hind legs bend back at the hock)
+    lathe('Horse body','R',(0,-.95,1.6),(0,1.35,1.55),[(0,.3),(.12,.52),(.35,.58),(.6,.55),(.85,.6),(1,.35)],OBSIDIAN,18)
+    for x in(-1,1):
+        sh=(.32*x,-.65,1.45); kn=(.33*x,-.72,.78); ft=(.33*x,-.7,.16)   # front: shoulder, knee, fetlock
+        limb('Forearm',sh,kn,.26,.13,OBSIDIAN,10); lb('Horse knee',kn,(.13,.13,.14),OBSIDIAN,seg=10,rings=6); limb('Cannon',kn,ft,.11,.09,OBSIDIAN,8)
+        hp=(.33*x,1.05,1.45); st=(.35*x,1.35,1.0); hk=(.34*x,1.55,.62); fb=(.33*x,1.42,.16)  # hind: hip, stifle, hock, fetlock
+        limb('Thigh',hp,st,.34,.2,OBSIDIAN,10); limb('Gaskin',st,hk,.18,.1,OBSIDIAN,8); lb('Hock',hk,(.1,.12,.12),OBSIDIAN,seg=10,rings=6); limb('Hind cannon',hk,fb,.1,.09,OBSIDIAN,8)
+        for (fx,fy,fz) in (ft,fb):
+            for i in range(4): cone('Fetlock fire',(fx,fy,.25),(fx+q.uniform(-.12,.12),fy+.18,.1+q.uniform(0,.15)),.05,FLAME,5)
+            lathe('Hoof','R',(fx,fy,.0),(fx,fy,.16),[(0,.14),(1,.1)],IRON,8)
+    for i in range(26): a=q.uniform(0,math.tau); y0=q.uniform(-.7,1.1); tb('Lava vein',[(math.cos(a)*.57,y0,1.58+math.sin(a)*.57),(math.cos(a+.25)*.58,y0+q.uniform(-.35,.35),1.58+math.sin(a+.25)*.58),(math.cos(a+.5)*.57,y0+q.uniform(-.35,.35),1.58+math.sin(a+.5)*.57)],.018,LAVA)
+    limb('Horse neck',(0,-.8,1.8),(0,-1.3,2.65),.42,.24,OBSIDIAN,12)
+    lb('Horse head',(0,-1.5,2.6),(.24,.5,.26),OBSIDIAN,(R(40),0,0)); limb('Horse muzzle',(0,-1.7,2.42),(0,-2.0,2.05),.19,.14,OBSIDIAN,10); for_x=[cone('Horse ear',(.1*x,-1.35,2.85),(.12*x,-1.3,3.1),.05,OBSIDIAN,5) for x in(-1,1)]
     for x in(-1,1): prism('Chamfron',[(0,0),(.12,.05),(.1,.35),(0,.45),(-.02,.3)],.02,IRON,(x*.3,-1,0),(0,.3,1),(.12*x,-1.55,2.5))
     for x in(-1,1): lb('Horse eye',(.17*x,-1.5,2.62),(.05,.05,.04),FLAME,seg=8,rings=5)
-    for i in range(9): t=i/8; p=V((0,-.9-.45*t,2.15+.55*t)); cone('Flame mane',tuple(p),tuple(p+V((0,.35,.35+.1*(i%2)))),.07,FLAME,6)
+    for i in range(9): t=i/8; p=V((0,-.9-.45*t,2.15+.55*t)); cone('Flame mane',tuple(p),tuple(p+V((0,.45,.5+.15*(i%2)))),.1,FLAME,6)
     for i in range(5): cone('Flame tail',(0,1.4,1.5),(q.uniform(-.2,.2),2.0+.1*i,1.3+q.uniform(-.2,.3)),.08,FLAME,6)
     bx('Saddle',(0,.0,1.86),(.36,.4,.1),LEATHER); prism('Caparison',[(-.5,0),(.5,0),(.45,-.6),(-.45,-.6)],.02,CLOTH,(0,1,0),(0,0,1),(.44,.0,1.85))
     prism('Caparison',[(-.5,0),(.5,0),(.45,-.6),(-.45,-.6)],.02,CLOTH,(0,1,0),(0,0,1),(-.44,.0,1.85))
     # the knight: plate armour blackened by fire, a helm with a crest of flame
-    lb('Knight hips',(0,0,2.0),(.3,.22,.18),STEEL); lb('Knight chest',(0,-.05,2.5),(.36,.26,.38),STEEL)
+    lb('Knight hips',(0,0,2.15),(.34,.25,.2),STEEL); lb('Knight chest',(0,-.05,2.7),(.44,.32,.46),STEEL)
     for x in(-1,1): limb('Knight leg',(.2*x,0,1.95),(.4*x,-.15,1.5),.1,.08,STEEL,10); lb('Knight boot',(.42*x,-.2,1.42),(.08,.14,.08),IRON)
-    for x in(-1,1): lb('Pauldron',(.4*x,-.02,2.75),(.22,.22,.16),STEEL)
+    for x in(-1,1): lb('Pauldron',(.48*x,-.02,2.98),(.22,.22,.15),STEEL)
     arm((-.42,-.02,2.7),(-.6,-.3,2.35),(-.45,-.6,2.2),.09,.07,STEEL); arm((.42,-.02,2.7),(.7,-.25,2.95),(.6,-.55,3.25),.09,.07,STEEL)
-    hc=V((0,-.08,3.05)); lathe('Helm','R',tuple(hc+V((0,0,-.18))),tuple(hc+V((0,0,.22))),[(0,.16),(.6,.17),(1,.08)],STEEL,14)
+    hc=V((0,-.08,3.32)); lathe('Helm','R',tuple(hc+V((0,0,-.18))),tuple(hc+V((0,0,.22))),[(0,.16),(.6,.17),(1,.08)],STEEL,14)
     bx('Visor slit',tuple(hc+V((0,-.16,.02))),(.11,.02,.015),FLAME,bevel=.004)
     for i in range(6): cone('Helm crest',tuple(hc+V((0,-.05+.06*i,.2))),tuple(hc+V((0,.05+.08*i,.55+.08*math.sin(i)))),.05,FLAME,5)
     rg('Cape',(0,.2,2.8),.55,1.3,CLOTH,95,(R(20),0,0),4,6,.35)
@@ -243,4 +256,4 @@ if KEY=='cinder_knight':   # Ashen pass: a knight on a burning horse, a greatswo
     prism('Sword edge',[(-.08,.05),(-.06,.05),(-.05,1.6),(0,1.86),(-.07,1.6)],.045,LAVA,(1,0,0),(.1,-.35,1),(.62,-.6,3.5))
     os.environ.setdefault('Q','.85')
     G=[((.7,-.9,4.3),10,(1,.45,.1)),(tuple(hc+V((0,-.2,.02))),4,(1,.4,.1)),((0,-1.1,2.6),8,(1,.4,.1))]
-    finish3(KEY,H,G,G,yaw=-40,el=10,spin=-35)
+    finish3(KEY,H,G,G,yaw=-70,el=10,spin=-35)
