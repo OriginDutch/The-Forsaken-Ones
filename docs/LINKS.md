@@ -10,3 +10,4 @@ These are private claude.ai pages; they open for the owner only unless shared.
 - Story options (draft, for Marcel to pick): https://claude.ai/artifact/VS9oZvXoYofoJxueg1h2gK
 - Proposals for discussion (draft): https://claude.ai/artifact/4dRtz9JBXyeRwTmt3b6fBQ
 - Balance sheet: https://claude.ai/artifact/KubeaAeyiBahf14CsSiSaV
+- Forsaken Ones experiment (E23-25, big zones + interactables; own save slot): https://claude.ai/artifact/KvJjoNpFTZQTcnstmNQwwP
