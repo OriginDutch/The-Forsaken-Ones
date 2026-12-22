@@ -12,7 +12,9 @@ def uri(im,w=None,q=82,h=None):
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 
 def assets():
-    P=lambda n:uicut.parts(n)
+    N={'ui_frame':1,'ui_buttons':2,'ui_tabs':2,'ui_title_plate':1,'ui_close':1,'ui_socket':1,'ui_coin':1,'ui_portraits':3,'ui_globes':2,'ui_skill_ring':1,'ui_boss_bar':1,'ui_minimap_frame':1,'ui_sigil':1,'ui_tooltip_bg':1,'ui_divider':1,'ui_controls':6,'ui_slot_icons':10}
+    def P(n):
+        l=uicut.parts(n);assert len(l)==N[n],(n,len(l),'expected',N[n]);return l
     A={}
     A['frame']=uri(P('ui_frame')[0],566)              # 1133 -> 566 (half)
     A['bg']=uri(Image.open(ROOT+'art/ui/ui_panel_bg.png').convert('RGB'),512,72)
@@ -87,7 +89,7 @@ CSS=r"""
 """
 
 def game(r,A):
-    vars_=';'.join(f'--u-{k}:url({v})' for k,v in A.items() if isinstance(v,str) and k not in('fav','sigil'))
+    vars_=';'.join(f'--u-{k}:url({v})' for k,v in A.items() if isinstance(v,str) and k not in('fav','sigil','ring','globeL','globeM','mapfr','boss'))
     r('</head>','<style>:root{'+vars_+'}'+CSS+'</style><link rel="icon" href="'+A['fav']+'"></head>')
     # a loading screen while the big file comes in (the website version is about 16 MB)
     r('<body>','<body><div id="boot"><img alt="" src="'+A['sigil']+'"><span>Loading</span></div>')
@@ -101,9 +103,9 @@ def game(r,A):
 (()=>{const fr=(el,src,c)=>{if(!el||el.querySelector(':scope>.ufr'))return;const i=document.createElement('img');i.className='ufr '+c;i.alt='';i.src=src;el.appendChild(i);el.classList.add('hasRing')};
   const deco=()=>{for(const id of['dash','sk0','sk1','sk2','port','bagbtn'])fr($(id),UI_RING,'ring');fr($('flask'),UI_GL[0],'glb');fr($('mflask'),UI_GL[1],'glb');
     const u=document.querySelector('#rare u');if(u&&!u.querySelector('img')){const i=document.createElement('img');i.alt='';i.src=UI_BOSS;u.appendChild(i)}};
-  deco();setTimeout(deco,600);
+  deco();
   const m=document.createElement('div');m.id='mapfr';m.innerHTML='<img alt="" src="'+UI_MAP+'">';$('map').after(m);
-  const sync=()=>{const c=$('map');if(c.hidden||!c.offsetWidth){m.hidden=true;return}m.hidden=false;const a=c.offsetParent?c:null;m.style.cssText=`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px`};setInterval(sync,300);addEventListener('resize',sync);
+  let last='';const sync=()=>{deco();const c=$('map'),on=!c.hidden&&c.offsetWidth>0,k=on?c.offsetLeft+','+c.offsetTop+','+c.offsetWidth+','+c.offsetHeight:'off';if(k===last)return;last=k;m.hidden=!on;if(on)m.style.cssText=`left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px`};setInterval(sync,500);addEventListener('resize',sync);
   const b=$('boot');if(b)setTimeout(()=>{b.style.transition='opacity .5s';b.style.opacity=0;setTimeout(()=>b.remove(),520)},150)})();
 """
     r("window.exile={",js+"window.exile={")

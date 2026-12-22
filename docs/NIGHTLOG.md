@@ -38,3 +38,16 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Old saves migrate: everything not worn starts in the stash. A broken save (overlapping bag items) gets fixed on load.
   - Painted slot silhouettes are the item icons for now (no item art yet).
   - **For you to check:** the doc said a stash with **4 tabs**; your later decision said items, gems and currency, so I made 3. Selling still works anywhere you can see the item, not only at Odo (unchanged from before).
+- 02:00 **Independent review of A1 + A2** (a separate agent that got only the code, the decisions and the screenshots). 12 points. Fixed:
+  - The ring now marks the **current target** (soft white), and your own pick gets a brighter gold ring. It was only on a manual pick, and teal like Ghostflame, so it was hard to see.
+  - **Echo** used plain "nearest"; it now follows the targeting mode (Doom, priority, focus, Manual).
+  - **Summoned enemies** still spread burning on death and left a corpse that could be raised again (endless chains). Both fixed.
+  - **Edge arrows**: only for threats that can actually reach you (charges coming your way, Abbot/rare embers flying at you), merged per direction (16 directions), no blur (cheaper on phone), and kept clear of the HUD corners.
+  - **Picking an enemy** by tap/click now works in screen space, so it also works on slopes and high ground. A tap no longer wakes a pack behind a wall.
+  - A taunting minion now has its own hit points (minion "life" was a lifetime timer).
+  - The minimap frame only moves when the map does (it rewrote its style every 300 ms). Frames get re-added to buttons that appear later. Art that was embedded twice is now embedded once.
+  - The art cutter now checks the number of parts on every sheet, so a stray speck can't silently shift the pieces.
+  - On a sideways phone, the left window now starts below the life and mana bars.
+  - **Not fixed, for A4:** archers and leapers don't honour taunt yet. Your rule says normal and magic enemies, so they should; it needs their shots to be able to hit minions and gets built with the Bone colossus (the first taunter).
+  - **Your call (1):** on PC, a left click casts a skill, so clicking an enemy to focus it also casts. Options: Shift+click to focus, middle click to focus, or keep it as is (focus and cast with one click). Manual mode on keyboard has no other way to pick.
+  - Noted, not changed: the 57 MB of source PNGs in `art/ui` make the repo heavy (Git LFS would help; your call when you set up hosting).

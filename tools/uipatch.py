@@ -26,7 +26,7 @@ body.pad #hide.ov #padhint{display:block;font-size:13px}
 #hide.ov.side-l{left:16px!important;right:auto!important}
 #hide.ov.side-r{right:16px!important;left:auto!important}
 .land #hide.ov{top:0!important;bottom:0!important;width:min(470px,58%);border-radius:0;border-top:0;border-bottom:0}
-.land #hide.ov.side-l{left:0!important}.land #hide.ov.side-r{right:0!important}
+.land #hide.ov.side-l{left:0!important;top:44px!important}.land #hide.ov.side-r{right:0!important}
 .land #hide.ov header{padding:6px 10px 2px!important}.land #hide.ov h2{font-size:21px!important}
 .land #hide.ov #tabs{grid-column:auto!important;grid-row:auto!important;display:grid!important;border-right:0!important;border-bottom:2px solid #3a2e2b!important}
 .land #hide.ov.side-l #tabs{display:none!important}
