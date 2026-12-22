@@ -18,7 +18,14 @@ if os.path.exists(f):
         if isinstance(q,dict): info[n]={'flame':q.get('flame') or q.get('flame_position') or q.get('flamePosition')}
 hero=json.load(open(R_+'assets/hero_info.json')) if os.path.exists(R_+'assets/hero_info.json') else {}
 import iconpatch
-art='<script>const ART='+json.dumps({'fa':b('fa.webp'),'fb':b('fb.webp'),'fg':b('fg.webp'),'m':m,'info':info,'hero':hero,'ic':iconpatch.icons()},separators=(',',':'))+'</script>\n'
+# skins that share their animation with another model store it once (B9, about 0.6 MB)
+seen={}
+for k in sorted(m):
+    an=m[k].get('anim')
+    if isinstance(an,str) and len(an)>1000:
+        if an in seen: m[k]['anim']='@'+seen[an]
+        else: seen[an]=k
+art='<script>const ART='+json.dumps({'fa':b('fa.webp'),'fb':b('fb.webp'),'fg':b('fg.webp'),'m':m,'info':info,'hero':hero,'ic':iconpatch.icons()},separators=(',',':'))+';for(const k in ART.m){const q=ART.m[k];if(typeof q.anim===\'string\'&&q.anim[0]===\'@\')q.anim=ART.m[q.anim.slice(1)].anim}</script>\n'
 k=s.rindex('<script>'); s=s[:k]+art+s[k:]
 r('<canvas id="c" aria-label="Game view"></canvas>','<canvas id="gl" aria-label="Game view"></canvas><canvas id="c" aria-hidden="true"></canvas>')
 s=s.replace("getContext('2d',{alpha:false})","getContext('2d')");assert "('2d',{alpha" not in s
