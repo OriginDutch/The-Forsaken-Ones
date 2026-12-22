@@ -6,5 +6,5 @@ def game(r):
     r("for(const n of['archer','ghoul','archer_drowned','ghoul_drowned','archer_frost','ghoul_frost','archer_ash','ghoul_ash','leaper','ghoul_champion','lurker'])",
       "for(const n of['archer','ghoul','archer_drowned','ghoul_drowned','archer_frost','ghoul_frost','archer_ash','ghoul_ash','leaper','ghoul_champion','lurker','cutthroat','raider','hound'])")
     r("const mk=m.lurk&&K3.lurker?'lurker':", "const mk=m.model&&K3[m.model]?m.model:m.lurk&&K3.lurker?'lurker':")
-    r("function wobj(){const z=S.z;S.wo={brk:[],chest:[],shrine:[]};if(z.haven||!L3)return;",
-      "function wobj(){const z=S.z;S.wo={brk:[],chest:[],shrine:[]};if(z.haven||!L3)return;if(z.fine&&K3.cutthroat){const nord=/^(fjord|pass|glacier)$/.test(z.biome)&&K3.raider;for(const m of S.mobs){if(m.type==='ghoul'&&!m.rare&&!m.raised&&rnd()<.35)m.model=nord?'raider':'cutthroat';if(m.type==='leaper'&&!m.rare&&K3.hound){m.model='hound';m.s=(m.s||1)*1.3}}}")
+    r("function wobj(){const z=S.z;S.wo={brk:[],chest:[],shrine:[],add:[],lights:[]};S.woL3=L3;if(z.haven||!L3)return;",
+      "function wobj(){const z=S.z;S.wo={brk:[],chest:[],shrine:[],add:[],lights:[]};S.woL3=L3;if(z.haven||!L3)return;if(z.fine&&K3.cutthroat){const nord=/^(fjord|pass|glacier)$/.test(z.biome)&&K3.raider;for(const m of S.mobs){if(m.type==='ghoul'&&!m.rare&&!m.raised&&rnd()<.35)m.model=nord?'raider':'cutthroat';if(m.type==='leaper'&&!m.rare&&K3.hound){m.model='hound';m.s=(m.s||1)*1.3}}}")

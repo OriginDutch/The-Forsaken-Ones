@@ -110,3 +110,18 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
 - 02:57 **A5 prototype, part two: a four-legged skeleton** (art/blender/hound.py). It has Root, Hips, Spine, Chest, Neck, Head, Jaw and Tail, plus a shoulder, elbow and wrist on each front leg and a hip, stifle and hock on each hind leg. The first model on it is a lean hound with a bony ridge, visible ribs, a collar and red eyes. Clips: idle, a bounding gallop, a lunging bite, and a leap. In the experiment copy every leaper outside the crypt is drawn as a hound, since the leap fits. Screenshots: docs/night/a5_hound_clips.jpg and a5_hound_ingame.jpg.
   - Rough edges: no IK on the feet, so they slide a little in the gallop. The bite lunges forward more than it snaps down. The hound is small next to the hero, so I scaled him up 1.3×.
   - With the humanoid skeleton, this covers most of the planned plain enemies: humans, barbarians and the bandit on one, and hound, boar, wolf and mire hound on the other. Bosses would still need their own rigs.
+- 03:06 **Independent review of the experiment code** (a separate agent; it got only the code and the facts). It confirmed that nothing reaches the real game: dist/index.html is byte-identical. Fixed:
+  - (1) After a hideout trip, the added barrels, chest and shrine disappeared, and broken barrels came back unbreakable. Added things now live on the zone's state and are put back when the scene is rebuilt.
+  - (2) Breaking a barrel cleared too many collision cells, which could open holes in walls next to it. It now clears exactly the cells the barrel took.
+  - (3) Bolts were eaten by blocking barrels before they could break them. They're now checked inside the bolt loop.
+  - (5) The fury shrine now counts against raised enemies too.
+  - (7) Removed a no-op in bigzone.py.
+  - (8, 9) The "fades" message no longer overwrites a more important one, and the shrine message takes the shrine's own colour.
+
+  Left as notes:
+  - (4) The chest or shrine can land in a spot you can't reach on very open maps.
+  - (6) Big zones on a phone need measuring on your device.
+  - Zaps, wails and novas don't break barrels.
+  - Models are only swapped on enemies present when the zone starts.
+
+  tests/e25_world.js: 21 of 21, including the hideout round trip.
