@@ -1,6 +1,6 @@
 # The Forsaken Ones
 
-A small Path of Exile-style mapping ARPG in 3D, played as a necromancer, for phone and PC. Pick a zone at the map device, clear three zones and a boss, bank your loot in the hideout, push higher tiers.
+A small Path of Exile-style mapping ARPG in 3D for phone and PC (necromancer skills first; more archetypes later). Pick a zone at the map device, clear three zones and a boss, bank your loot in the hideout, push higher tiers.
 
 The whole game ships as one self-contained HTML file (WebGL2, no server needed). Open `dist/index.html` in a browser to play.
 
@@ -9,10 +9,10 @@ The whole game ships as one self-contained HTML file (WebGL2, no server needed).
 | Folder | What's in it |
 | --- | --- |
 | `src/` | Game source: `game2d.html` (game logic and UI), `engine.js` (WebGL2 renderer), `land.js` (zones, hideout, collision, steering), `beach3d.js` (terrain, water, weather), `beachprops.js` (props), `audio3.js` (sound) |
-| `tools/` | `build.py` merges everything into `dist/index.html`; `beachpatch.py`, `sndpatch.py` and `iconpatch.py` are the patch layers it applies |
+| `tools/` | `build.py` merges everything into `dist/index.html` and applies the patch layers in order: `beachpatch.py` (terrain), `sndpatch.py` (sound), `iconpatch.py` (painted icons), `uipatch.py` (menus as windows over the world), `uiart.py` (UI art, cut by `uicut.py`), `systems.py` (targeting, boss camera, taunt), `inventory.py` (backpack, stash, trader, gem cutter), `skills.py` (new skills), `polish.py` (controller and phone). `preview.py` makes the test copy; `check.sh` builds and runs every test |
 | `assets/` | Built 3D models (`models/*.json`), floor textures, sound effects (`sounds/*.ogg`) |
 | `art/` | Blender scripts that make the models (`kit.py` is the shared material and export kit), painted skill and item icons, concept scripts for enemies and bosses |
-| `tests/` | Browser tests (Playwright): `s6.js` is the regression run |
+| `tests/` | Browser tests (Playwright): `s6.js` regression, `s7` windows, `s8` systems, `s9` inventory, `s10`/`s11` skills, `s12` controller; `shots_ui.js` screenshots every screen, `audit_phone.js` checks text and button sizes on phones |
 | `dist/` | The built game: `index.html` |
 
 ## Build
@@ -27,8 +27,11 @@ Needs Python 3 with Pillow (for the icons) and Node (for the syntax check).
 
 ```bash
 npm i playwright && npx playwright install chromium
-node tests/s6.js              # regression run, should end with "errors 0"
+tools/check.sh                # build, make the test copy, run every test (about 25 minutes)
+tools/check.sh quick          # the same without the slow regression run
 ```
+
+How the patch layers work: each one replaces exact pieces of the merged source, and the build stops if a piece isn't found exactly once. So a change in `src/` that breaks a patch shows up at build time, not in the game.
 
 ## Saves
 
@@ -38,3 +41,5 @@ The game saves in the browser (`localStorage`). When it runs as a claude.ai arti
 
 - The Blender scripts under `art/` were written in the original workspace and still point at absolute paths there (`/home/claude/...`). They need their paths adjusted before running elsewhere. They need Blender 5.x's `bpy` module.
 - Design doc and content proposals live on claude.ai (links in `docs/LINKS.md`).
+- `docs/NIGHTLOG.md` is the log of the overnight work session of 22 Dec 2026; `docs/night/` has its screenshots.
+- The source PNGs in `art/ui` are large (about 57 MB). If the repo gets heavy, move them to Git LFS.
