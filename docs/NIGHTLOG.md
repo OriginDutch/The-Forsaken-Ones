@@ -100,3 +100,4 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Regent: he now rises out of a dune instead of standing on a pedestal, and the bandages cross on the slant instead of forming rings. The mask is bigger, has glowing eyes and sits in front of a striped headdress.
   - Cinder Knight: the horse is now one heavy body, and its hind legs bend at the hock. It has a bigger head, ears, a larger flame mane and glowing cracks. The rider sits higher, and the view is from the side.
   - Both are still rough concepts. The horse especially would gain the most from a proper rig (A5/A6).
+- 02:28 **Design doc**: I left two suggestions there; nothing is changed until you accept them. One replaces "played as a necromancer" in both places with your hero choice (spellcaster, melee or bow). The other adds a short "Night work, 22 December" section at the end.
