@@ -1,6 +1,6 @@
 # The Forsaken Ones: decisions so far and open questions
 
-Status as of 23 December 2026, updated after the Underworks and hidden gladiator purpose discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
+Status as of 23 December 2026, updated after the Underworks, hidden gladiator purpose and first shared medicine-run quest discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
 
 Earlier documents this builds on, and replaces where they differ:
 - Campaign Design Document v0.1
@@ -142,6 +142,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - The Underworks is a forgotten, extensive network far below the more familiar passages, connected to many places and stretching wide beneath the capital. The Empire does not normally search it because it is a neglected and largely forgotten place. This explains why other heroes' different routes can converge here and why the fugitives can take refuge.
 - Parts of the lower network were formerly mines. Somewhere in those old workings, an opening was accidentally created into true evil. Who opened it and when remain open; do not assume Torven's fall itself causes the breach. This breach is the location of the player's first actual encounter with true evil, not the peaceful Burial Grounds or the initial gathering place. The Empire has long known about true evil; this is a discovery for the player, not for imperial leadership.
 - The Underworks is the shared place where the escapees gather and the campaigns converge. It serves as the first shared temporary sanctuary/return point in Act I, distinct from the permanent hideout after the campaign. Varro helps organize the fugitives here; he is a respected veteran, not necessarily every hero's mentor.
+- There are sick and wounded people sheltering here, with inadequate supplies. The shared community principle is **carry your weight where others cannot**: help according to ability. The hero can venture into unsafe passages when others cannot. Sanctuary must not be conditional on payment, combat ability or earning the right to exist there; the hero earns the community's respect through helping. The first shared quest direction is a medicine run, see Zone 04.
 - Toward the end of Act I, imperial efforts to seal the lower tunnels threaten the sanctuary. The Empire is trying to buy time against growing true evil after the uprising disrupted its expected use of the gladiators. Torven does not know this underlying motive. Defeating the act boss not only allows the player to escape but saves the Underworks. The Empire need not have discovered the specific gathering chamber for the larger closure to threaten it.
 
 **Working direction / proposals**
@@ -154,11 +155,24 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - Exact act boss orders, Marius's knowledge of the hidden gladiator purpose, and physical means of sealing the tunnels remain open. The working proposal is that he believes closing the network protects the capital, while Torven only knows that the people in the Underworks are endangered. Avoid portraying this as gratuitous murder. A narrative threat rather than a real-time deadline or complex destruction system is a proposal; no actual timer has been agreed.
 - The role of the selected hero in opening/clearing a route for other fugitives, and the fate of the group beyond Act I, are open. Avoid assuming escort or companion mechanics.
 
+### Zone 04 — The Service Passages (first shared quest; working direction)
+
+**Agreed narrative direction**
+- Varro/the sanctuary asks the player to look for medicine and supplies for the sick and wounded. The lower passages contain old hiding places that people once lived in before collapses, being overrun or other unsafe conditions forced them to abandon the camps. Some supplies may remain there.
+- The hero's first shared contribution is to retrieve supplies where others cannot safely go. This expresses mutual responsibility rather than a demand to earn shelter. This quest works for all heroes regardless of build, background or relationship with Varro.
+- Include the approved atmospheric encounter: **imperial guards stationed outside a seemingly insignificant sealed doorway**. They appear to be guarding whatever is beyond rather than searching for fugitives. The player does not yet know why. The detail is important and should survive later design passes.
+
+**Working proposals / open**
+- Explore the Service Passages and abandoned shelters, recover the medicine/supplies, and return to the Underworks. Exact objectives, number of caches, dialogue, layout, enemy placement, rewards, quest giver and hand-in NPC are open. Imperial patrols and ordinary scavenging beasts are possible; no true-evil enemies before the mine breach. No reputation gate, escort mechanic, medicine timer or detailed wounded-NPC simulation is proposed as required.
+- Environmental details: old beds, cooking pots, empty supply crates, makeshift shelters, children's drawings and partially collapsed chambers. The clues may imply that people sheltered here before Torven's uprising; exact props and placement are open.
+- **Preserve this dialogue idea for the guarded doorway; final wording not locked:** one soldier asks “Anything from below?”; another answers “Not since yesterday.”; the first replies “Good. Let's keep it that way.” This should be a short overheard exchange rather than an exposition scene. It belongs to the hidden-war clues below.
+- Optional emotional beat: the healer thanks the hero after receiving the supplies, contrasting Torven's former applause for taking lives with quiet gratitude for helping preserve them. Possible Torven response: “That's what matters.” Dialogue and rewards remain open.
+
 ### Act I atmosphere — foreshadow the hidden war (decided direction)
 
 Do not reveal the gladiators' secret purpose or the full scale of the supernatural danger in Act I. Let the player encounter evidence of an organized response that does not make sense until later. These **five atmospheric clues are specifically approved and must be retained for later zone-by-zone writing**:
 
-- Imperial soldiers guarding passages that appear to have no strategic importance.
+- Imperial soldiers guarding passages that appear to have no strategic importance. **Approved specific instance for Zone 04:** soldiers guarding an apparently insignificant sealed doorway, with a brief overheard exchange about unexplained activity below (see the Service Passages).
 - Warnings about disturbances beneath the capital.
 - Ancient seals maintained with surprisingly modern (imperial-era) equipment.
 - Military orders referring to deployments that have been indefinitely postponed.
@@ -173,7 +187,7 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 1. The Grand Arena: the Refusal and the first playable fight. *(Torven only)*
 2. The Burial Grounds: recover his belongings, ambush, burning shed and escape. *(Torven only)*
 3. The Underworks: the convergence point with Varro.
-4. The Service Passages.
+4. The Service Passages: first shared medicine-run quest; abandoned shelters and the approved guarded-doorway clue.
 5. The Beast Pens: proposed miniboss the Ivory Tusk.
 6. The Execution Yard: proposed miniboss Brakk.
 7. The Abandoned Tunnels: proposed location or route toward the old mine breach and first true-evil encounter; exact placement open.
@@ -215,4 +229,4 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 
 One developer, working as a hobby. Keep it achievable: reuse and tweak existing bosses, enemies and environments wherever possible. Act I is the test of whether this approach holds up.
 
-**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: flesh out the Underworks (first shared sanctuary) and remaining zones, including the Service Passages and the hidden-war clues. Don't interrupt the ARPG with unnecessary exposition.
+**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: flesh out the Underworks (first shared sanctuary), the Service Passages medicine run and subsequent zones, including the hidden-war clues. Don't interrupt the ARPG with unnecessary exposition.
