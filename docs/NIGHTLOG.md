@@ -27,3 +27,14 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Taunt: a minion with `taunt` pulls normal and magic melee enemies within 260 (they walk to it and hit it instead of you); rares and bosses ignore it. Archers and leapers still aim at you, since they have their own aim code. That gets done when the Bone colossus (the first taunter) is built.
   - Projectiles already stop at the first enemy they touch and lobbed skills already fly over, so no change was needed there.
   - **My choices, for you to check:** L3 cycles targets on a controller (the only free button). The targeting setting lives in the pause screen, because there's no settings window yet.
+- 01:25 **A3 (Step 3, items and inventory) built**, test `tests/s9_inventory.js` (55 checks, PC and phone), s6/s7/s8 green. `tools/inventory.py`.
+  - The "Gear" tab is now **Inventory**: paper doll, a 12×5 backpack with real item sizes (weapon 1×3, body armour 2×3, helmet/gloves/boots/offhand 2×2, belt 2×1, rings/amulets 1×1), currency, and what you carry but haven't banked yet.
+  - Loot you bank lands in the backpack; what doesn't fit goes to the stash (the message says how many). Wearing an item takes it out of the bag, and the old one goes back into the bag.
+  - The **stash** is the chest in the hideout (it already stood there), now a door like the NPCs: tabs Items / Gems / Currency, a sort button (by value or by slot), "sell normal and magic". Item details in the hideout get "To the stash" / "To your backpack".
+  - **Odo sells gear only**: 6 items (2 rares), priced at 6× what he pays you, reroll for gold, free restock on a boss kill. You sell by picking an item in your backpack. On PC your inventory opens on the right while Odo is open on the left; on phone his window has an "Odo / Your inventory" switch.
+  - **Sister Vey**: her window is the Gems window with her gem shop on top. Levelling, sockets and skill slots only work at her ("Sister Vey levels gems" elsewhere). NPC windows now always dock left, even hers.
+  - **Orbs from the inventory**: pick the orb, then the item. Pick the orb again to stop.
+  - **Loot filter** is now a button in the pause screen, next to Sound and Targeting.
+  - Old saves migrate: everything not worn starts in the stash. A broken save (overlapping bag items) gets fixed on load.
+  - Painted slot silhouettes are the item icons for now (no item art yet).
+  - **For you to check:** the doc said a stash with **4 tabs**; your later decision said items, gems and currency, so I made 3. Selling still works anywhere you can see the item, not only at Odo (unchanged from before).

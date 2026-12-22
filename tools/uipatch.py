@@ -41,7 +41,7 @@ body.pad #hide.ov #padhint{display:block;font-size:13px}
 JS = r"""
 let ovl=false,ovNpc=null,tapD=null;
 const RIGHT_T=['gems','gear','passives'];
-function ovOpen(){ovl=true;const h=$('hide');if(!S.haven&&!RIGHT_T.includes(tab))tab='gems';const r=RIGHT_T.includes(tab);h.classList.add('ov');h.classList.toggle('side-r',r);h.classList.toggle('side-l',!r);h.classList.toggle('tmap',tab==='map');
+function ovOpen(){ovl=true;const h=$('hide');if(!S.haven&&!RIGHT_T.includes(tab))tab='gems';const r=!ovNpc&&RIGHT_T.includes(tab);h.classList.add('ov');h.classList.toggle('side-r',r);h.classList.toggle('side-l',!r);h.classList.toggle('tmap',tab==='map');
   const t=h.querySelector('h2');if(t)t.textContent=ovNpc?ovNpc.name.split(',')[0]:r?'Character':'Map device';
 TALK.hidden=true;$('bagbtn').hidden=true;document.body.classList.toggle('pad',using==='pad')}
 function ovClose(){if(!ovl)return;ovl=false;ovNpc=null;pick=pickI=null;const h=$('hide');h.hidden=true;$('sheet').hidden=true;h.classList.remove('picked','ov');TALK.hidden=true;if(mode==='play'){$('bagbtn').hidden=false}}
