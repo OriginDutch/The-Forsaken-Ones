@@ -31,7 +31,7 @@ Everything from the night, in one place. The full log with times and screenshots
 
 ## Half done
 - A5/A6, enemy and boss rigs: two humanoids and one beast as a prototype. Bosses aren't started, and the hound's feet slide a little (no IK).
-- Interactables: the sounds are borrowed, and the chest and shrine use stand-in models (the stash and the obelisk).
+- Interactables: an independent review was done and its 3 bugs fixed (21 of 21 tests pass). Still open: the chest or shrine can land out of reach on very open maps, zaps and novas don't break barrels, the sounds are borrowed, and the chest and shrine use stand-in models (the stash and the obelisk).
 
 ## Needs your input
 1. **Rigs:** is the two-skeleton approach (humanoid and four-legged) the way to go? Should the cutthroat, raider and hound get numbers of their own instead of the ghoul's and the leaper's?

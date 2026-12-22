@@ -125,3 +125,4 @@ D18-22 storyline (hero is the player's choice: caster, melee or bow; 8-10 acts; 
   - Models are only swapped on enemies present when the zone starts.
 
   tests/e25_world.js: 21 of 21, including the hideout round trip.
+- 06:45 **Stopped.** The repo is pushed, the test copy matches the current build, and the real game is untouched. The morning summary is in docs/MORNING.md.
