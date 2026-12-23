@@ -1,6 +1,6 @@
 # The Forsaken Ones: decisions so far and open questions
 
-Status as of 23 December 2026, updated after the Beast Pens, pre-imperial ruins and Torven's first undead encounter discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
+Status as of 23 December 2026, updated after the pre-imperial ruins, Torven's first undead encounter and Old Mines discussions. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
 
 Earlier documents this builds on, and replaces where they differ:
 - Campaign Design Document v0.1
@@ -208,6 +208,20 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - First undead encounter voice lines remain unfinalized. Candidate: “Who's keeping you from your rest?” Other possible short lines: “That's not my doing.” / “Rest now.” Do not repeat these after every undead kill; acknowledge his relationship briefly without impeding combat.
 - Other heroes can have individual interpretations of the same scenes: some may view the Ivory Tusk as an obstacle with no regret, others may fear or be curious about undead. Torven's compassion is his own, not a requirement for every hero.
 
+### Zone 07 — The Old Mines (working name; shared campaign)
+
+**Decided narrative and gameplay direction**
+- The next zone after the pre-imperial ruins is the Old Mines. Rather than being entirely abandoned, it contains scattered imperial personnel attempting to contain the danger below the capital.
+- Personnel are guarding doors. Some call out and ask the hero to stop; others simply see an approaching fugitive as another threat and turn hostile. Their behavior should reflect the human-antagonist writing rule: they are performing a duty in a dangerous situation, not necessarily acting out of cruelty. Exact warning barks, detection and combat triggers are open.
+- Unlike the inaccessible guarded doorway in the Service Passages, the guarded doors in the Old Mines **can be opened by the player**. One leads to the exit into the next zone; the others contain enemies that the imperial guards were trying to keep in. The rooms make the Empire's containment efforts apparent through gameplay without an explicit explanation of the hidden gladiator purpose.
+- The hero is still seeking a route out, not undertaking a separate mission to fight true evil. This is a local discovery of an escalating problem, not a revelation of the full supernatural crisis or the Empire's secret preparations.
+
+**Working direction / open**
+- The old mining infrastructure could include mining tools, abandoned carts, old timber supports, lanterns and evidence of recent imperial activity. Ancient seals maintained with newer imperial materials and evidence of disturbances may appear here; exact placement of previously approved atmospheric clues remains open.
+- The exact relationship between the doors, the accidental mining breach and older ruins remains open. Do not assume Torven or the player creates the original breach. Door encounters, enemy families/amounts, layout, whether the exit door is identifiable, optional rooms and any miniboss remain open. No need to impose a new lockdown timer, compulsory clearing of every room or companion AI.
+- A candidate exit leads toward an old drainage system/the Old Aqueduct. The specific destination, zone order and passage geometry are not decided.
+- Possible guard barks (not finalized): “Stop! You don't know what's in there.” / “Keep away from that door!” Some guards may be more worried about the threat behind them than the hero. Use this to pay off the earlier approved atmospheric clue without long dialogue.
+
 ### Act I atmosphere — foreshadow the hidden war (decided direction)
 
 Do not reveal the gladiators' secret purpose or the full scale of the supernatural danger in Act I. Let the player encounter evidence of an organized response that does not make sense until later. These **five atmospheric clues are specifically approved and must be retained for later zone-by-zone writing**:
@@ -216,13 +230,13 @@ Do not reveal the gladiators' secret purpose or the full scale of the supernatur
 - Warnings about disturbances beneath the capital.
 - Ancient seals maintained with surprisingly modern (imperial-era) equipment.
 - Military orders referring to deployments that have been indefinitely postponed.
-- Soldiers who are more frightened of what's beneath them than of the escaped gladiators.
+- Soldiers who are more frightened of what's beneath them than of the escaped gladiators. **Approved instance for Zone 07:** scattered imperial personnel guard openable doors containing threats; some warn the hero to stop, others react as to an additional threat. One door leads onward, others to contained enemies.
 
 The exact placement, frequency and presentation of each clue remain open. Use environmental details, barks, orders, warnings, notes, props and enemy behavior; do not explain the mystery through long dialogue. The first actual encounter with true evil now takes place in the connected pre-imperial ruins (Zone 06), before the player necessarily discovers the old mine breach itself. Ordinary imperial enemies can show fear and uncertainty without becoming incompetent or knowing the full secret.
 
 **Example, not locked dialogue:** Marius: “You have no idea what you're interfering with.” Torven: “I know what you're going to do.” The line should still make sense to a player on their first run; the later revelation can change how a returning player understands it.
 
-**Working zone order (first six zones and convergence established; later order proposed)**
+**Working zone order (first seven zones and convergence established in direction; later order proposed)**
 
 1. The Grand Arena: the Refusal and the first playable fight. *(Torven only)*
 2. The Burial Grounds: recover his belongings, ambush, burning shed and escape. *(Torven only)*
@@ -230,8 +244,9 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 4. The Service Passages: first shared medicine-run quest; abandoned shelters and the approved guarded-doorway clue.
 5. The Beast Pens: try an exit, mandatory Ivory Tusk encounter accidentally destroys it and exposes a deeper passage; optional food quest, gem choice reward.
 6. The Abandoned Tunnels (working name): pre-imperial ruins and the first, easy undead encounters; transition deeper.
+7. The Old Mines (working name): scattered imperial personnel trying to contain threats behind openable doors; find the door that leads onward.
 
-Remaining candidate zones (order and count not locked): the Old Mines (possibly a distinct zone), Execution Yard (proposed miniboss Brakk), Old Aqueduct, Outer District, Imperial Checkpoints (proposed miniboss Septor), and finally the Black Gate (Marius, unless replaced; defeating the boss saves the Underworks).
+Remaining candidate zones (order and count not locked): Execution Yard (proposed miniboss Brakk), Old Aqueduct, Outer District, Imperial Checkpoints (proposed miniboss Septor), and finally the Black Gate (Marius, unless replaced; defeating the boss saves the Underworks).
 
 **Proposals for human miniboss motivations:** Brakk may be doing his job in the hope of gaining freedom; Septor may be protecting the life and status his arena career has earned him. Both can sincerely believe that their actions are right. Their exact identities, motivations and placements remain open.
 
@@ -266,4 +281,4 @@ Remaining candidate zones (order and count not locked): the Old Mines (possibly 
 
 One developer, working as a hobby. Keep it achievable: reuse and tweak existing bosses, enemies and environments wherever possible. Act I is the test of whether this approach holds up.
 
-**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: continue beyond Zone 06's pre-imperial ruins, develop the next zone (old mines as one option), and place hidden-war clues. The Underworks' exact services, the Service Passages implementation and Beast Pens fight details remain to be refined. Don't interrupt the ARPG with unnecessary exposition.
+**Agreed narrative workflow:** develop Act I one zone at a time: purpose, atmosphere, encounters, objectives, NPC dialogue and transition (only where relevant). Confirm the zone progression, flesh out enemies/minibosses and act boss, develop the staged scenes and objectives/dialogue triggers, then define voice-line categories and write/refine the actual lines. The Grand Arena, Burial Grounds and Underworks have established narrative beats. Next: continue beyond Zone 07's Old Mines, choose and develop the next route (the Old Aqueduct is a candidate), and place remaining hidden-war clues. The Underworks' exact services, the Service Passages implementation and Beast Pens fight details remain to be refined. Don't interrupt the ARPG with unnecessary exposition.
