@@ -1,6 +1,6 @@
 # The Forsaken Ones: decisions so far and open questions
 
-Status as of 23 December 2026, updated after establishing the final five Act I zones and resolving the Underworks containment problem. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
+Status as of 23 December 2026, updated after establishing the final five Act I zones, resolving the Underworks containment problem and placing Brakk. This is a handoff for continued story work. **Decided** means the developer (Marcel) chose it. **Open** means it still needs a decision. **Proposal** means a suggestion nobody has agreed to yet.
 
 Earlier documents this builds on, and replaces where they differ:
 - Campaign Design Document v0.1
@@ -241,7 +241,13 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 - Torven becomes angry at the execution, slips up and alerts Marius to his presence. Marius escapes/withdraws before the hero can confront him. The pursuit leads through the Outer District and Imperial Checkpoints to the Black Gate.
 - The shared route should work for other heroes, but their reactions and motivations need not match Torven's personal grief or anger. How the execution is staged for other heroes is open; northern kin refers to Torven's people, not necessarily immediate family.
 
-**Open / proposals:** exact staged scene and dialogue, how the alert occurs without frustrating player agency, the rest of the zone's enemies, and any miniboss. Marius may understand himself as enforcing a sentence or protecting order rather than enjoying cruelty. His tactical reason for withdrawing is a proposed explanation, not locked dialogue or mechanics.
+**Decided miniboss direction — Brakk, the Pit Hound (working name/title)**
+- Brakk is the second mandatory miniboss of Act I, encountered in the Execution Yard after Marius is alerted and escapes. The encounter gives the hero a human combat milestone between the Ivory Tusk (Zone 05) and Marius (Zone 12).
+- Brakk is a trained gladiator who remains loyal out of honour and conviction, not inherent cruelty. He believes continued service and fulfilling his obligations are the right way forward, possibly his best chance of eventually earning freedom.
+- Marius has brought Brakk along; the working direction is that Marius has told him part of the underlying truth and uses his loyalty to secure his own withdrawal. Brakk does not expect to be left behind, but his sense of honour binds him to the duty even after Marius leaves. The exact truth disclosed, what Marius promises or orders, and whether Brakk initially realizes he has been abandoned are open. Do not reveal the full gladiator program to the player in Act I.
+- The fight reflects two responses to the same enslavement: Torven refuses to wait for freedom, Brakk holds to his word. His motivation must remain credible even for other playable heroes who may not personally know him.
+
+**Open / proposals:** exact staged scene and dialogue, how the alert occurs without frustrating player agency, the rest of the zone's enemies, precise miniboss mechanics/weapon, outcome and any post-fight dialogue. Combat ideas: deliberate heavy weapon attacks, sweeping strikes, defensive stances/counterattacks and aggressive final phase; no supernatural transformation. Marius may understand himself as enforcing a sentence or protecting order rather than enjoying cruelty. His tactical reasons and exact knowledge remain open. No dialogue is finalized.
 
 ### Zone 10 — The Outer District (shared campaign)
 
@@ -253,7 +259,7 @@ The numbered earlier drafts are historical proposals. In particular, their descr
 
 **Decided:** the pursuit continues through the imperial checkpoints toward the Black Gate.
 
-**Proposal:** increasingly organized resistance and a possible encounter with a gladiator loyal to the Empire, potentially Septor. Neither Septor's placement nor the final identity of any miniboss is decided. The motivations of the loyal gladiators must remain human and credible. Exact checkpoints, objectives and enemy groups are open.
+**Proposal:** increasingly organized resistance. With Brakk in Zone 09, a second loyal-gladiator fight here is not currently planned; Septor could be saved for a later act (not decided). Exact checkpoints, objectives, enemy groups and whether any optional encounter belongs here are open.
 
 ### Zone 12 — The Black Gate (shared campaign finale)
 
@@ -300,16 +306,16 @@ The exact placement, frequency and presentation of each clue remain open. Use en
 7. The Old Mines (working name): scattered imperial personnel trying to contain threats behind openable doors; find the door that leads onward.
 
 8. The Old Aqueduct: mountains block escape; disrupt the sealing work party, report back and find the road down.
-9. The Execution Yard: Marius executes recaptured prisoners; the hero alerts him and he withdraws.
+9. The Execution Yard: Marius executes recaptured prisoners; the hero alerts him and he withdraws, leaving Brakk (second mandatory miniboss) behind.
 10. The Outer District: pursue Marius through the capital.
 11. The Imperial Checkpoints: fight through organized resistance toward the gate.
 12. The Black Gate: defeat Marius, take his keys, and open the way to freedom. The Underworks survives through the revised imperial containment plan.
 
-**Proposals for human miniboss motivations:** Brakk may be doing his job in the hope of gaining freedom; Septor may be protecting the life and status his arena career has earned him. Both can sincerely believe that their actions are right. Their exact identities, motivations and placements remain open.
+**Human miniboss direction:** Brakk is established in the Execution Yard as a loyal, honour-bound gladiator. Septor, who may be protecting the life and status his arena career has earned him, remains a proposal for a later encounter. Do not portray either as inherently evil; exact characterization, combat and dialogue remain open.
 
 **Open**
 - Refine the established 12-zone outline, individual lengths and optional subzones; keep equivalent totals for every hero.
-- Confirm Brakk and Septor’s roles, motivations, placements and encounter designs. Do not treat either as inherently evil.
+- Refine Brakk's exact knowledge, orders, motivations, combat and dialogue; decide whether/where Septor appears later. Do not treat either as inherently evil.
 - Flesh out Varro’s role and dialogue, available services and exact sanctuary layout in the Underworks; finalize how it transitions into the Service Passages.
 - Place the five atmospheric clues along the Act I route without prematurely revealing the secret. Decide the mine breach's exact geography, the physical targeted sealing method, Marius's specific orders/knowledge and how/when the containment resolution becomes apparent.
 - How other heroes reach the Underworks, since the Burial Grounds is Torven’s own route.
