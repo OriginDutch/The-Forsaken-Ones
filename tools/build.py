@@ -8,6 +8,7 @@ def r(a,b,n=1):
 e=re.sub(r'\blight\(','lamp(',e); e=e.replace('const light=(X','const lamp=(X'); e=re.sub(r'\bground\(px','floorAt(px',e); e=e.replace('stick.sx','stick.dx').replace('stick.sy','stick.dy').replace('/*SMALL*/','')
 ns={}; k=open(R_+'art/kit.py').read(); exec('PAL='+re.search(r"PAL=(\{.*?\n.*?\n.*?\}) *\n",k,re.S).group(1).replace('# light colour, dark colour, metal, glow. The game draws with these same numbers (linear).',''),ns); exec(re.search(r"NAMES=\[.*?\]",k).group(0),ns)
 import sys;sys.path.insert(0,R_+'tools');import beachpatch;e=beachpatch.engine(e)
+import lighting_experiment;e=lighting_experiment.engine(e)
 e=e.replace('/*PAL*/',json.dumps([ns['PAL'][n] for n in ns['NAMES']]))
 i=s.index('function draw(now){');j=s.index("const mc=$('map').getContext('2d');"); s=s[:i]+e+s[j:]
 b=lambda f:'data:image/webp;base64,'+base64.b64encode(open(R_+'assets/textures/'+f,'rb').read()).decode()
