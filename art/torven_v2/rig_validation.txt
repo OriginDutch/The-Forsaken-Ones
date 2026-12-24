@@ -1,0 +1,1 @@
+6 sampled frames, all 6 slot meshes; max world vertex difference from packed game data: 0.000000439 model units.

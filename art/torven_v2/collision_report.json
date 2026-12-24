@@ -1,0 +1,286 @@
+{
+  "parameters": [
+    0.18,
+    0.205,
+    0.52,
+    0.1,
+    16.0,
+    164.0
+  ],
+  "metrics_note": "Exact BVH triangle-overlap checks on sampled packed animation frames; area is the sum of intersecting cloth-triangle areas, not penetration area. Tests below cover knees/shins/feet.",
+  "full": {
+    "before": {
+      "idle": [
+        32,
+        536,
+        27
+      ],
+      "run": [
+        32,
+        1699,
+        90
+      ],
+      "cast": [
+        24,
+        415,
+        29
+      ],
+      "throw": [
+        30,
+        514,
+        29
+      ],
+      "dash": [
+        16,
+        455,
+        72
+      ],
+      "hurt": [
+        12,
+        212,
+        27
+      ],
+      "death": [
+        22,
+        710,
+        54
+      ]
+    },
+    "after": {
+      "idle": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        0,
+        0,
+        0
+      ],
+      "throw": [
+        0,
+        0,
+        0
+      ],
+      "dash": [
+        0,
+        0,
+        0
+      ],
+      "hurt": [
+        0,
+        0,
+        0
+      ],
+      "death": [
+        0,
+        0,
+        0
+      ]
+    },
+    "before_triangle_area_sum": 3.928211251767429,
+    "after_triangle_area_sum": 0.0,
+    "before_triangles": 4662,
+    "after_triangles": 5394,
+    "peak_before_frame": 54,
+    "run_peak_before_frame": 54,
+    "interpolated": {
+      "idle": {
+        "samples": 128,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "run": {
+        "samples": 128,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "cast": {
+        "samples": 93,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "throw": {
+        "samples": 117,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "dash": {
+        "samples": 61,
+        "intersecting_samples": 3,
+        "events": [
+          [
+            1,
+            0.5,
+            140
+          ],
+          [
+            13,
+            0.25,
+            14
+          ],
+          [
+            13,
+            0.5,
+            146
+          ]
+        ]
+      },
+      "hurt": {
+        "samples": 45,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "death": {
+        "samples": 141,
+        "intersecting_samples": 0,
+        "events": []
+      }
+    }
+  },
+  "_low": {
+    "before": {
+      "idle": [
+        32,
+        383,
+        16
+      ],
+      "run": [
+        32,
+        811,
+        43
+      ],
+      "cast": [
+        24,
+        280,
+        16
+      ],
+      "throw": [
+        30,
+        349,
+        16
+      ],
+      "dash": [
+        16,
+        297,
+        33
+      ],
+      "hurt": [
+        12,
+        142,
+        15
+      ],
+      "death": [
+        22,
+        490,
+        36
+      ]
+    },
+    "after": {
+      "idle": [
+        0,
+        0,
+        0
+      ],
+      "run": [
+        0,
+        0,
+        0
+      ],
+      "cast": [
+        0,
+        0,
+        0
+      ],
+      "throw": [
+        0,
+        0,
+        0
+      ],
+      "dash": [
+        0,
+        0,
+        0
+      ],
+      "hurt": [
+        0,
+        0,
+        0
+      ],
+      "death": [
+        0,
+        0,
+        0
+      ]
+    },
+    "before_triangle_area_sum": 7.060805044241856,
+    "after_triangle_area_sum": 0.0,
+    "before_triangles": 1826,
+    "after_triangles": 2066,
+    "peak_before_frame": 53,
+    "run_peak_before_frame": 53,
+    "interpolated": {
+      "idle": {
+        "samples": 128,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "run": {
+        "samples": 128,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "cast": {
+        "samples": 93,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "throw": {
+        "samples": 117,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "dash": {
+        "samples": 61,
+        "intersecting_samples": 4,
+        "events": [
+          [
+            1,
+            0.5,
+            95
+          ],
+          [
+            13,
+            0.25,
+            14
+          ],
+          [
+            13,
+            0.5,
+            93
+          ],
+          [
+            13,
+            0.75,
+            8
+          ]
+        ]
+      },
+      "hurt": {
+        "samples": 45,
+        "intersecting_samples": 0,
+        "events": []
+      },
+      "death": {
+        "samples": 141,
+        "intersecting_samples": 0,
+        "events": []
+      }
+    }
+  }
+}
