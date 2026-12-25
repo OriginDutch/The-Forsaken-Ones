@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 python3 tools/build.py || exit 1
 python3 tools/preview.py
 cd tests
-T="s7_windows s8_systems s9_inventory s10_skills s11_skills2 s12_pad"
+T="s7_windows s8_systems s9_inventory s10_skills s11_skills2 s12_pad s13_body"
 [ "${1:-}" != quick ] && T="s6 $T"
 fail=0
 for t in $T; do

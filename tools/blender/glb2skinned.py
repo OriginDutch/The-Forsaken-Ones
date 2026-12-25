@@ -58,14 +58,25 @@ bm=bmesh.new();bm.from_mesh(me);bmesh.ops.triangulate(bm,faces=bm.faces[:]);bm.t
 me.calc_tangents(uvmap=uvname)
 uvl=me.uv_layers[uvname].data
 gi={g.index:g.name for g in ob.vertex_groups}
+def listed(name):            # a joint outside the hero's list hands its weight to its nearest listed ancestor
+    b=arm.data.bones.get(name)
+    while b is not None and b.name not in BONES: b=b.parent
+    return b.name if b is not None else None
+GMAP={i:listed(n) for i,n in gi.items()}
+folded=sorted({gi[i] for i,m in GMAP.items() if m is not None and m!=gi[i]})
 def weights(v):
-    ws=sorted(((BONES.index(gi[g.group]),g.weight) for g in v.groups if g.weight>1e-4 and gi[g.group] in BONES),key=lambda x:-x[1])[:4]
+    acc={}
+    for g in v.groups:
+        m=GMAP.get(g.group)
+        if g.weight>1e-4 and m is not None: acc[BONES.index(m)]=acc.get(BONES.index(m),0)+g.weight
+    ws=sorted(acc.items(),key=lambda x:-x[1])[:4]
     t=sum(w for _,w in ws) or 1;ws=[(b,w/t) for b,w in ws]
     if not ws: ws=[(BONES.index('Root'),1.)]
     while len(ws)<4: ws.append((0,0.))
     return ws
 WV=[weights(v) for v in me.vertices]
 lost=sum(1 for v in me.vertices if len([g for g in v.groups if g.weight>1e-4])>4)
+unweighted=sum(1 for v in me.vertices if not any(g.weight>1e-4 and GMAP.get(g.group) for g in v.groups))
 key={};P=[];UV=[];NR=[];TG=[];BI=[];BW=[];I=[]
 for poly in me.polygons:
     t=[]
@@ -110,26 +121,41 @@ for b in BONES:
 
 # ---------------------------------------------------------------- textures, embedded as they are
 from PIL import Image
-def node_img(socket_name):
-    for m in me.materials:
-        for nd in m.node_tree.nodes:
-            if nd.type=='TEX_IMAGE' and any(l.to_socket.name==socket_name or (socket_name=='Color' and l.to_node.type=='NORMAL_MAP') for l in nd.outputs[0].links): return nd.image
+mats=[m for m in me.materials if m]
+assert len(mats)==1,('one material expected (one albedo + one normal map)',[m.name for m in mats])
+BSDF=[nd for nd in mats[0].node_tree.nodes if nd.type=='BSDF_PRINCIPLED'];assert len(BSDF)==1,'one Principled BSDF expected';BSDF=BSDF[0]
+def upstream(sock,want):
+    seen=set();todo=[l.from_node for l in sock.links]
+    while todo:
+        nd=todo.pop()
+        if nd.name in seen: continue
+        seen.add(nd.name)
+        if want(nd): return nd
+        for i in nd.inputs: todo+=[l.from_node for l in i.links]
+def node_img(which):
+    if which=='Base Color': nd=upstream(BSDF.inputs['Base Color'],lambda n:n.type=='TEX_IMAGE')
+    else:
+        nm=upstream(BSDF.inputs['Normal'],lambda n:n.type=='NORMAL_MAP');assert nm,'no normal map'
+        nd=upstream(nm.inputs['Color'],lambda n:n.type=='TEX_IMAGE')
+    assert nd and nd.image,('texture not found',which);return nd.image
 def pixels(img):
     W_,H_=img.size;x=np.array(img.pixels[:],np.float32).reshape(H_,W_,4)[::-1].copy();return x   # byte images give their stored (sRGB) values
 alb=pixels(node_img('Base Color'));alb[...,3]=1
-nrm=pixels(node_img('Color'));nrm[...,3]=GLOSS
-rough=None
-for m in me.materials:
-    for nd in m.node_tree.nodes:
-        if nd.type=='BSDF_PRINCIPLED': rough=nd.inputs['Roughness'].default_value
-def uri(x,q):
-    b=io.BytesIO();Image.fromarray((np.clip(x,0,1)*255+.5).astype(np.uint8),'RGBA').save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(),b.tell()
-au,asz=uri(alb,92);nu,nsz=uri(nrm,94)
+nrm=pixels(node_img('Normal'));nrm[...,3]=1
+rough=BSDF.inputs['Roughness'].default_value
+NSCALE=1.
+nmn=upstream(BSDF.inputs['Normal'],lambda n:n.type=='NORMAL_MAP')
+if nmn: NSCALE=float(nmn.inputs['Strength'].default_value)          # glTF normalTexture.scale
+def uri(x,q,lossless=False):
+    b=io.BytesIO();Image.fromarray((np.clip(x,0,1)*255+.5).astype(np.uint8),'RGBA').save(b,'WEBP',quality=q,method=6,lossless=lossless,exact=True);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(),b.tell()
+au,asz=uri(alb,92);nu,nsz=uri(nrm,100,lossless=True)          # normals lossless: lossy WebP halves colour resolution
 b64=lambda x:base64.b64encode(np.ascontiguousarray(x).tobytes()).decode()
 out={'smooth':1,'tangents':1,'v':b64(V),'i':b64(idx),'i32':bool(I32),'scale':SC,'bones':BONES,'rest':b64(np.array(rest,np.float32)),
-     'anim':b64(anim),'clips':at,'tex':{'alb':au,'nrm':nu},'src':os.path.basename(GLB)}
+     'anim':b64(anim),'clips':at,'tex':{'alb':au,'nrm':nu},'nrmScale':NSCALE,'gloss':GLOSS,'src':os.path.basename(GLB)}
 json.dump(out,open(OUT,'w'))
 h=p[:,2].max()-p[:,2].min()
 print(json.dumps({'out':OUT,'KB':os.path.getsize(OUT)//1024,'points':nv,'triangles':len(I),'i32':I32,'scale':SC,'height':round(float(h),3),
   'feet_z':round(float(p[:,2].min()),3),'albedo_KB':asz//1024,'normal_KB':nsz//1024,'clips(frames, classic frames)':report,
-  'points_with_more_than_4_joints':lost,'skipped_meshes':skipped,'extra_joints':extra,'roughness':rough,'gloss_used':GLOSS},indent=1))
+  'points_with_more_than_4_joints(kept the 4 largest)':lost,'points_without_listed_joint(held by Root)':unweighted,'skipped_meshes':skipped,'extra_joints':extra,'weights_folded_to_ancestor':folded,'roughness':rough,'gloss_used':GLOSS,'normal_strength':NSCALE},indent=1))
+mism={c:v for c,v in report.items() if v[0]!=v[1]}
+if mism: print('NOTE: clip frame counts differ from the classic hero (fine: clips play by normalised time):',mism)
